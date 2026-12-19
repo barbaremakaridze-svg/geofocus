@@ -19,13 +19,15 @@ body {
     font-family: 'Fira GO', sans-serif;
 }
 
-/* SPORT ARTICLE */
+/* MAIN CONTAINER */
 
 .sport-article {
     width: 90%;
-    max-width: 1100px;
+    max-width: 1150px;
     margin: 35px auto 65px;
 }
+
+/* INTRO */
 
 .sport-intro {
     background: white;
@@ -46,7 +48,88 @@ body {
 .sport-intro p {
     color: #52647c;
     font-size: 18px;
+    line-height: 1.7;
 }
+
+/* TOPIC MENU */
+
+.topic-menu {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 16px rgba(6,21,46,0.06);
+    text-align: center;
+}
+
+.topic-menu h2 {
+    color: #174d91;
+    font-family: 'Noto Serif Georgian', serif;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.topic-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.topic-button {
+    border: 2px solid #e2e9f2;
+    background: #f8fafd;
+    color: #26364a;
+    padding: 17px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Fira GO', sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.25s;
+    min-height: 95px;
+}
+
+.topic-button span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.topic-button:hover {
+    border-color: #174d91;
+    transform: translateY(-3px);
+}
+
+.topic-button.active {
+    background: #06152e;
+    color: white;
+    border-color: #06152e;
+    box-shadow: 0 5px 14px rgba(6,21,46,0.18);
+}
+
+/* CONTENT SECTIONS */
+
+.topic-content {
+    display: none;
+    animation: appear 0.4s ease;
+}
+
+.topic-content.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GENERAL CARDS */
 
 .sport-section {
     background: white;
@@ -65,6 +148,12 @@ body {
     margin-bottom: 18px;
     border-left: 5px solid #a52a38;
     padding-left: 13px;
+}
+
+.sport-section h3 {
+    color: #174d91;
+    font-family: 'Noto Serif Georgian', serif;
+    margin-top: 22px;
 }
 
 .sport-section p {
@@ -103,6 +192,299 @@ body {
     height: 430px;
 }
 
+/* OLD ARTICLE */
+
+.old-article .sport-section h2 {
+    border-left-color: #a52a38;
+}
+
+/* FOOTBALL DESIGN */
+
+.football-heading {
+    background:
+        linear-gradient(rgba(3,50,20,0.82), rgba(3,50,20,0.82)),
+        repeating-linear-gradient(
+            90deg,
+            #16813d 0px,
+            #16813d 80px,
+            #116c32 80px,
+            #116c32 160px
+        );
+    color: white;
+    border-radius: 16px;
+    padding: 38px 25px;
+    text-align: center;
+    margin-bottom: 25px;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.football-heading h2 {
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 30px;
+    margin: 0 0 12px;
+    color: white;
+}
+
+.football-heading p {
+    font-size: 17px;
+    margin: 0;
+    color: #e5f5e9;
+}
+
+.football-section {
+    border-top: 5px solid #16813d;
+}
+
+.country-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.country-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 16px rgba(6,21,46,0.06);
+    border: 1px solid #e8edf4;
+}
+
+.country-card h3 {
+    color: #174d91;
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.country-card p {
+    color: #52647c;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.country-card ul {
+    color: #52647c;
+    line-height: 1.9;
+    padding-left: 20px;
+}
+
+.fact-box {
+    background: #eef6ee;
+    border-left: 5px solid #278448;
+    border-radius: 10px;
+    padding: 17px 20px;
+    margin-top: 18px;
+    color: #315b3b;
+    line-height: 1.8;
+}
+
+.fact-box strong {
+    color: #17612f;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: #f1f6f2;
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    color: #16743a;
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.stat-card span {
+    color: #52647c;
+    font-size: 14px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 14px;
+    text-align: center;
+    border: 1px solid #e0e8e2;
+}
+
+.comparison-table th {
+    background: #0d6330;
+    color: white;
+}
+
+.comparison-table tr:nth-child(even) {
+    background: #f0f7f1;
+}
+
+.comparison-table tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+.timeline {
+    border-left: 4px solid #278448;
+    margin: 25px 0 10px 12px;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 4px 0 4px 5px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 8px;
+    width: 17px;
+    height: 17px;
+    background: #278448;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #278448;
+}
+
+.timeline-item strong {
+    color: #16743a;
+    font-size: 19px;
+}
+
+.timeline-item p {
+    margin: 7px 0 0;
+}
+
+/* HOCKEY DESIGN */
+
+.hockey-heading {
+    background: linear-gradient(120deg, #06152e, #174d91, #a52a38);
+    color: white;
+    text-align: center;
+    padding: 38px 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.hockey-heading h2 {
+    font-family: 'Noto Serif Georgian', serif;
+    color: white;
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.hockey-heading p {
+    color: #e7edf6;
+    margin: 0;
+}
+
+.hockey-section {
+    border-top: 5px solid #174d91;
+}
+
+.hockey-fact {
+    background: #edf2fa;
+    border-left: 5px solid #174d91;
+    border-radius: 10px;
+    padding: 17px 20px;
+    margin-top: 18px;
+    color: #344e70;
+    line-height: 1.8;
+}
+
+.hockey-fact strong {
+    color: #174d91;
+}
+
+/* SURFING DESIGN */
+
+.surfing-heading {
+    background: linear-gradient(120deg, #087f9c, #1764a0, #102c65);
+    color: white;
+    text-align: center;
+    padding: 38px 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.surfing-heading h2 {
+    font-family: 'Noto Serif Georgian', serif;
+    color: white;
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.surfing-heading p {
+    color: #e4f7ff;
+    margin: 0;
+}
+
+.surfing-section {
+    border-top: 5px solid #1595b5;
+}
+
+.surfing-fact {
+    background: #eaf7fb;
+    border-left: 5px solid #1595b5;
+    border-radius: 10px;
+    padding: 17px 20px;
+    margin-top: 18px;
+    color: #345b70;
+    line-height: 1.8;
+}
+
+.surfing-fact strong {
+    color: #087f9c;
+}
+
+/* THREE PHOTO GALLERY */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.photo-grid figure {
+    margin: 0;
+    background: #f6f8fb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-grid figcaption {
+    padding: 10px;
+    color: #52647c;
+    font-size: 13px;
+    text-align: center;
+}
+
 /* FOOTER */
 
 footer {
@@ -138,6 +520,28 @@ footer a:hover {
 }
 
 /* MOBILE */
+
+@media(max-width: 800px) {
+    .topic-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .country-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-grid img {
+        height: 240px;
+    }
+
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media(max-width: 700px) {
     .sport-article {
@@ -175,13 +579,25 @@ footer a:hover {
     .stadium-photo img {
         height: 300px;
     }
+
+    .football-heading h2,
+    .hockey-heading h2,
+    .surfing-heading h2 {
+        font-size: 23px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 9px 5px;
+        font-size: 13px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER — იგივეა, რაც სხვა გვერდებზე -->
+<!-- HEADER -->
 
 <header class="header">
     <div class="globe-icon">🌍</div>
@@ -203,133 +619,667 @@ footer a:hover {
 
     <section class="sport-intro">
         <h2>გზა, რომელიც მსოფლიოს აერთიანებს</h2>
-        <p>სპორტი საზღვრებს მიღმა</p>
+        <p>სპორტი საზღვრებს მიღმა — აღმოაჩინე სპორტის სხვადასხვა სახეობა ჩრდილოეთ და სამხრეთ ამერიკაში.</p>
     </section>
 
-    <section class="sport-section">
-        <h2>სპორტი — საერთო ენა მთელი მსოფლიოსთვის</h2>
+    <!-- TOPIC SELECTION -->
 
-        <p>
-            სპორტი ადამიანებს ერთმანეთთან აკავშირებს მიუხედავად მათი
-            ეროვნებისა, ენისა თუ კულტურისა. ის მხოლოდ შეჯიბრება და
-            გამარჯვება არ არის — სპორტი გუნდურობის, დისციპლინის,
-            მიზანდასახულობისა და ურთიერთპატივისცემის გამოხატულებაა.
-        </p>
+    <section class="topic-menu">
+        <h2>აირჩიე სპორტის თემა</h2>
 
-        <p>
-            სხვადასხვა ქვეყანაში სპორტის განსხვავებული სახეობებია
-            პოპულარული, თუმცა მათი მთავარი მიზანი საერთოა:
-            ადამიანების გაერთიანება და ჯანსაღი კონკურენციის განვითარება.
-        </p>
+        <div class="topic-buttons">
+            <button class="topic-button active" onclick="showTopic('old', this)">
+                <span>🌍</span>
+                ძველი სპორტული სტატია
+            </button>
 
-        <figure class="article-photo">
-            <img src="images/sport1.jpg" alt="სპორტული ღონისძიება">
-            <figcaption>სპორტი — ადამიანების გაერთიანების საშუალება</figcaption>
-        </figure>
+            <button class="topic-button" onclick="showTopic('football', this)">
+                <span>⚽</span>
+                ფეხბურთი
+            </button>
+
+            <button class="topic-button" onclick="showTopic('hockey', this)">
+                <span>🏒</span>
+                ყინულის ჰოკეი
+            </button>
+
+            <button class="topic-button" onclick="showTopic('surfing', this)">
+                <span>🏄</span>
+                სერფინგი
+            </button>
+        </div>
     </section>
 
-    <section class="sport-section">
-        <h2>შერეული ორთაბრძოლები და ახალი თაობის სპორტი</h2>
 
-        <p>
-            თანამედროვე სპორტში განსაკუთრებული ადგილი უკავია შერეულ
-            ორთაბრძოლებს (MMA). ეს სპორტის სახეობა სხვადასხვა საბრძოლო
-            დისციპლინის ელემენტებს აერთიანებს და სპორტსმენებისგან
-            დიდ მომზადებას, ტექნიკასა და გამძლეობას მოითხოვს.
-        </p>
+    <!-- ================================================= -->
+    <!-- OLD ARTICLE — PRESERVED -->
+    <!-- ================================================= -->
 
-        <p>
-            ბოლო წლებში MMA-მ საერთაშორისო მასშტაბით დიდი პოპულარობა
-            მოიპოვა. მისი შეჯიბრებები მილიონობით მაყურებლის ყურადღებას
-            იპყრობს და სხვადასხვა ქვეყნის სპორტსმენებს მსოფლიო ასპარეზზე
-            თავის წარმოჩენის შესაძლებლობას აძლევს.
-        </p>
+    <div class="topic-content active old-article" id="old">
 
-        <figure class="article-photo">
-            <img src="images/sport2.jpg" alt="შერეული ორთაბრძოლები">
-            <figcaption>MMA — თანამედროვე საბრძოლო სპორტის ერთ-ერთი სახეობა</figcaption>
-        </figure>
-    </section>
+        <section class="sport-section">
+            <h2>სპორტი — საერთო ენა მთელი მსოფლიოსთვის</h2>
 
-    <section class="sport-section">
-        <h2>მერაბ დვალიშვილი — საქართველოს სახელი მსოფლიო არენაზე</h2>
+            <p>
+                სპორტი ადამიანებს ერთმანეთთან აკავშირებს მიუხედავად მათი
+                ეროვნებისა, ენისა თუ კულტურისა. ის მხოლოდ შეჯიბრება და
+                გამარჯვება არ არის — სპორტი გუნდურობის, დისციპლინის,
+                მიზანდასახულობისა და ურთიერთპატივისცემის გამოხატულებაა.
+            </p>
 
-        <p>
-            მერაბ დვალიშვილი ქართველი შერეული ორთაბრძოლების სპორტსმენია,
-            რომელმაც საერთაშორისო სპორტულ სამყაროში მნიშვნელოვანი
-            აღიარება მოიპოვა. მისი კარიერა მიზანდასახულობისა და
-            შრომისმოყვარეობის მაგალითია.
-        </p>
+            <p>
+                სხვადასხვა ქვეყანაში სპორტის განსხვავებული სახეობებია
+                პოპულარული, თუმცა მათი მთავარი მიზანი საერთოა:
+                ადამიანების გაერთიანება და ჯანსაღი კონკურენციის განვითარება.
+            </p>
 
-        <p>
-            დვალიშვილის წარმატებამ საქართველოს სახელი კიდევ უფრო
-            გააცნო საერთაშორისო აუდიტორიას. მისი გამოსვლები
-            ქართველი გულშემატკივრებისთვის განსაკუთრებული ინტერესის
-            საგანია.
-        </p>
+            <figure class="article-photo">
+                <img src="images/sport1.jpg" alt="სპორტული ღონისძიება">
+                <figcaption>სპორტი — ადამიანების გაერთიანების საშუალება</figcaption>
+            </figure>
+        </section>
 
-        <figure class="article-photo merab-photo">
-            <img src="images/sport3.jpg" alt="მერაბ დვალიშვილი">
-            <figcaption>მერაბ დვალიშვილი — ქართველი სპორტსმენი</figcaption>
-        </figure>
-    </section>
+        <section class="sport-section">
+            <h2>შერეული ორთაბრძოლები და ახალი თაობის სპორტი</h2>
 
-    <section class="sport-section">
-        <h2>ფეხბურთი — სპორტი, რომელიც მსოფლიოს აერთიანებს</h2>
+            <p>
+                თანამედროვე სპორტში განსაკუთრებული ადგილი უკავია შერეულ
+                ორთაბრძოლებს (MMA). ეს სპორტის სახეობა სხვადასხვა საბრძოლო
+                დისციპლინის ელემენტებს აერთიანებს და სპორტსმენებისგან
+                დიდ მომზადებას, ტექნიკასა და გამძლეობას მოითხოვს.
+            </p>
 
-        <p>
-            ფეხბურთი მსოფლიოში ერთ-ერთი ყველაზე პოპულარული სპორტია.
-            მას მილიონობით ადამიანი თამაშობს და გულშემატკივრობს.
-            ფეხბურთი სხვადასხვა კულტურისა და ქვეყნის ადამიანებს
-            საერთო ინტერესის გარშემო აერთიანებს.
-        </p>
+            <p>
+                ბოლო წლებში MMA-მ საერთაშორისო მასშტაბით დიდი პოპულარობა
+                მოიპოვა. მისი შეჯიბრებები მილიონობით მაყურებლის ყურადღებას
+                იპყრობს და სხვადასხვა ქვეყნის სპორტსმენებს მსოფლიო ასპარეზზე
+                თავის წარმოჩენის შესაძლებლობას აძლევს.
+            </p>
 
-        <p>
-            მსოფლიო ჩემპიონატი კი სპორტული სამყაროს ერთ-ერთი
-            უმნიშვნელოვანესი მოვლენაა. ამ ტურნირზე ქვეყნების
-            ნაკრებები ერთმანეთს ეჯიბრებიან და საკუთარი ქვეყნის
-            სახელით გამოდიან.
-        </p>
+            <figure class="article-photo">
+                <img src="images/sport2.jpg" alt="შერეული ორთაბრძოლები">
+                <figcaption>MMA — თანამედროვე საბრძოლო სპორტის ერთ-ერთი სახეობა</figcaption>
+            </figure>
+        </section>
 
-        <figure class="article-photo">
-            <img src="images/sport4.jpg" alt="ფეხბურთის მატჩი">
-            <figcaption>ფეხბურთი — მილიონობით ადამიანის საერთო ინტერესი</figcaption>
-        </figure>
-    </section>
+        <section class="sport-section">
+            <h2>მერაბ დვალიშვილი — საქართველოს სახელი მსოფლიო არენაზე</h2>
 
-    <section class="sport-section">
-        <h2>სპორტის მომავალი</h2>
+            <p>
+                მერაბ დვალიშვილი ქართველი შერეული ორთაბრძოლების სპორტსმენია,
+                რომელმაც საერთაშორისო სპორტულ სამყაროში მნიშვნელოვანი
+                აღიარება მოიპოვა. მისი კარიერა მიზანდასახულობისა და
+                შრომისმოყვარეობის მაგალითია.
+            </p>
 
-        <p>
-            ტექნოლოგიურმა განვითარებამ სპორტზეც მნიშვნელოვანი გავლენა
-            მოახდინა. თანამედროვე სტადიონები, სპორტსმენების მომზადების
-            ახალი მეთოდები და ვიდეოგამეორების სისტემები შეჯიბრებებს
-            უფრო საინტერესო და ორგანიზებულს ხდის.
-        </p>
+            <p>
+                დვალიშვილის წარმატებამ საქართველოს სახელი კიდევ უფრო
+                გააცნო საერთაშორისო აუდიტორიას. მისი გამოსვლები
+                ქართველი გულშემატკივრებისთვის განსაკუთრებული ინტერესის
+                საგანია.
+            </p>
 
-        <p>
-            მომავალში სპორტის განვითარებაში კიდევ უფრო დიდ როლს
-            ითამაშებს ტექნოლოგია, საერთაშორისო თანამშრომლობა და
-            ახალგაზრდების ჩართულობა. სპორტი კვლავ დარჩება სივრცედ,
-            სადაც ადამიანები საერთო მიზნებითა და ემოციებით ერთიანდებიან.
-        </p>
+            <figure class="article-photo merab-photo">
+                <img src="images/sport3.jpg" alt="მერაბ დვალიშვილი">
+                <figcaption>მერაბ დვალიშვილი — ქართველი სპორტსმენი</figcaption>
+            </figure>
+        </section>
 
-        <figure class="article-photo stadium-photo">
-            <img src="images/sport5.jpg" alt="თანამედროვე სპორტული სტადიონი">
-            <figcaption>სპორტის მომავალი — ახალი შესაძლებლობები და განვითარება</figcaption>
-        </figure>
-    </section>
+        <section class="sport-section">
+            <h2>ფეხბურთი — სპორტი, რომელიც მსოფლიოს აერთიანებს</h2>
+
+            <p>
+                ფეხბურთი მსოფლიოში ერთ-ერთი ყველაზე პოპულარული სპორტია.
+                მას მილიონობით ადამიანი თამაშობს და გულშემატკივრობს.
+                ფეხბურთი სხვადასხვა კულტურისა და ქვეყნის ადამიანებს
+                საერთო ინტერესის გარშემო აერთიანებს.
+            </p>
+
+            <p>
+                მსოფლიო ჩემპიონატი კი სპორტული სამყაროს ერთ-ერთი
+                უმნიშვნელოვანესი მოვლენაა. ამ ტურნირზე ქვეყნების
+                ნაკრებები ერთმანეთს ეჯიბრებიან და საკუთარი ქვეყნის
+                სახელით გამოდიან.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/sport4.jpg" alt="ფეხბურთის მატჩი">
+                <figcaption>ფეხბურთი — მილიონობით ადამიანის საერთო ინტერესი</figcaption>
+            </figure>
+        </section>
+
+        <section class="sport-section">
+            <h2>სპორტის მომავალი</h2>
+
+            <p>
+                ტექნოლოგიურმა განვითარებამ სპორტზეც მნიშვნელოვანი გავლენა
+                მოახდინა. თანამედროვე სტადიონები, სპორტსმენების მომზადების
+                ახალი მეთოდები და ვიდეოგამეორების სისტემები შეჯიბრებებს
+                უფრო საინტერესო და ორგანიზებულს ხდის.
+            </p>
+
+            <p>
+                მომავალში სპორტის განვითარებაში კიდევ უფრო დიდ როლს
+                ითამაშებს ტექნოლოგია, საერთაშორისო თანამშრომლობა და
+                ახალგაზრდების ჩართულობა. სპორტი კვლავ დარჩება სივრცედ,
+                სადაც ადამიანები საერთო მიზნებითა და ემოციებით ერთიანდებიან.
+            </p>
+
+            <figure class="article-photo stadium-photo">
+                <img src="images/sport5.jpg" alt="თანამედროვე სპორტული სტადიონი">
+                <figcaption>სპორტის მომავალი — ახალი შესაძლებლობები და განვითარება</figcaption>
+            </figure>
+        </section>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FOOTBALL -->
+    <!-- ================================================= -->
+
+    <div class="topic-content" id="football">
+
+        <section class="football-heading">
+            <h2>⚽ სპორტის სახეობების გავრცელება ჩრდილოეთ და სამხრეთ ამერიკაში</h2>
+            <p>ფეხბურთი | ბრაზილია vs არგენტინა</p>
+        </section>
+
+        <section class="sport-section football-section">
+            <h2>ორი ქვეყანა, ერთი ინტერესი</h2>
+
+            <p>
+                ბრაზილიისა და არგენტინის საფეხბურთო დაპირისპირება
+                სამხრეთ ამერიკის ერთ-ერთი ყველაზე ცნობილი სპორტული
+                მეტოქეობაა. ორივე ქვეყანაში ფეხბურთი ეროვნული კულტურის,
+                სიამაყისა და საზოგადოებრივი ცხოვრების მნიშვნელოვანი ნაწილია.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/football1.jpg" alt="ბრაზილიისა და არგენტინის საფეხბურთო დაპირისპირება">
+                <figcaption>ბრაზილია და არგენტინა — სამხრეთ ამერიკის საფეხბურთო მეტოქეები</figcaption>
+            </figure>
+        </section>
+
+        <div class="country-grid">
+
+            <article class="country-card">
+                <h3>🇧🇷 ბრაზილია</h3>
+
+                <p>
+                    ბრაზილიური ფეხბურთი ცნობილია ლამაზი, სწრაფი და
+                    შემტევი სტილით. მისთვის დამახასიათებელია დრიბლინგი,
+                    ბურთის ფლობის ოსტატობა და შემოქმედებითი თამაში.
+                    ბრაზილიის ნაკრებს მსოფლიო ჩემპიონატი ხუთჯერ აქვს მოგებული.
+                </p>
+
+                <h3>რატომ არის ფეხბურთი თამაშზე მეტი?</h3>
+
+                <p>
+                    ბრაზილიაში ფეხბურთი ყველაზე პოპულარული სპორტია.
+                    მას მრავალწლიანი ისტორია და ძლიერი ტრადიციები აქვს.
+                    ფეხბურთი მხოლოდ სპორტი კი არა, ეროვნული კულტურისა
+                    და სიამაყის მნიშვნელოვანი ნაწილია. ბავშვები ბურთს
+                    ეზოებში, ქუჩებსა და სანაპიროებზე თამაშობენ, დიდი
+                    მატჩების დღეს კი ქალაქები თითქმის ჩერდება.
+                </p>
+
+                <div class="fact-box">
+                    <strong>იცოდი?</strong>
+                    „მარაკანა“ 1950 წლის მსოფლიო ჩემპიონატისთვის აშენდა.
+                </div>
+            </article>
+
+            <article class="country-card">
+                <h3>🇦🇷 არგენტინა</h3>
+
+                <p>
+                    არგენტინული ფეხბურთი გამოირჩევა ემოციური
+                    გულშემატკივრობით, ტექნიკური თამაშითა და გუნდური
+                    სულისკვეთებით. ქვეყნის ნაკრებს მსოფლიო ჩემპიონატი
+                    სამჯერ აქვს მოგებული.
+                </p>
+
+                <h3>მარადონადან მესიმდე: რით გვხიბლავს არგენტინა?</h3>
+
+                <p>
+                    არგენტინაში ფეხბურთი განსაკუთრებული პოპულარობით
+                    სარგებლობს. არგენტინელები გამოირჩევიან ემოციური
+                    გულშემატკივრობით, ტექნიკური თამაშითა და გუნდური
+                    სულისკვეთებით. ცნობილი ფეხბურთელები არიან
+                    დიეგო მარადონა და ლიონელ მესი.
+                </p>
+
+                <p>
+                    1986 წლის ჩემპიონატზე მარადონამ ინგლისს ფეხბურთის
+                    ისტორიის ერთ-ერთი ყველაზე ცნობილი გოლი გაუტანა.
+                </p>
+
+                <div class="fact-box">
+                    <strong>იცოდი?</strong>
+                    ლიონელ მესის „ოქროს ბურთი“ რვაჯერ აქვს მოპოვებული,
+                    რაც რეკორდია.
+                </div>
+            </article>
+
+        </div>
+
+        <section class="sport-section football-section">
+            <h2>ვარსკვლავები — ლეგენდები, რომლებმაც ფეხბურთი შეცვალეს</h2>
+
+            <figure class="article-photo">
+                <img src="images/football2.jpg" alt="ნეიმარი ბრაზილიის ნაკრების მაისურით">
+                <figcaption>ნეიმარი — ბრაზილიის თანამედროვე ვარსკვლავი</figcaption>
+            </figure>
+
+            <div class="country-grid">
+                <article class="country-card">
+                    <h3>ბრაზილიელი ფეხბურთელები</h3>
+                    <ul>
+                        <li><strong>ნეიმარი</strong> — ბრაზილიის თანამედროვე ვარსკვლავი.</li>
+                        <li><strong>პელე</strong> — ერთადერთი ფეხბურთელი, რომელმაც მსოფლიო ჩემპიონატი სამჯერ მოიგო.</li>
+                        <li><strong>რონალდინიო</strong> — დრიბლინგისა და ტექნიკის სიმბოლო.</li>
+                    </ul>
+                </article>
+
+                <article class="country-card">
+                    <h3>არგენტინელი ფეხბურთელები</h3>
+                    <ul>
+                        <li><strong>დიეგო მარადონა</strong> — 1986 წლის მსოფლიო ჩემპიონატის ერთ-ერთი მთავარი ვარსკვლავი.</li>
+                        <li><strong>ლიონელ მესი</strong> — „ოქროს ბურთის“ რვაგზის მფლობელი.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="sport-section football-section">
+            <h2>მაინც, ვინ არის წინ?</h2>
+            <p>პირისპირ შეხვედრები და ტიტულები</p>
+
+            <p>
+                ბრაზილიისა და არგენტინის საფეხბურთო დაპირისპირება
+                1914 წლიდან იწყება და სამხრეთ ამერიკის ერთ-ერთი
+                ყველაზე ცნობილი მეტოქეობაა. ბოლო წლებში არგენტინამ
+                მნიშვნელოვან წარმატებებს მიაღწია: 2021 წელს კოპა
+                ამერიკის ფინალში ბრაზილია დაამარცხა, ხოლო 2025 წელს
+                მსოფლიო ჩემპიონატის შესარჩევ მატჩში ბრაზილიას 4:1 მოუგო.
+            </p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <strong>5</strong>
+                    <span>ბრაზილიის მსოფლიო ჩემპიონობა</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>3</strong>
+                    <span>არგენტინის მსოფლიო ჩემპიონობა</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>16</strong>
+                    <span>არგენტინის კოპა ამერიკის ტიტული</span>
+                </div>
+            </div>
+
+            <h3>ტიტულების შედარება</h3>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>ბრაზილია 🇧🇷</th>
+                    <th>კატეგორია</th>
+                    <th>არგენტინა 🇦🇷</th>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>მსოფლიო ჩემპიონატი</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>კოპა ამერიკა</td>
+                    <td>16</td>
+                </tr>
+            </table>
+
+            <figure class="article-photo">
+                <img src="images/football3.jpg" alt="ბრაზილიისა და არგენტინის საფეხბურთო ემბლემები და ფეხბურთელები">
+                <figcaption>ორი ქვეყნის საფეხბურთო ისტორია და მიღწევები</figcaption>
+            </figure>
+
+            <div class="fact-box">
+                <strong>შენიშვნა:</strong>
+                პირისპირ შეხვედრების ზუსტი სტატისტიკა წყაროებისა და
+                მატჩების აღრიცხვის მეთოდის მიხედვით შეიძლება განსხვავდებოდეს.
+                ამიტომ კონკრეტული ჯამური მაჩვენებელი ოფიციალური წყაროთი გადაამოწმე.
+            </div>
+        </section>
+
+        <section class="sport-section football-section">
+            <h2>დაპირისპირებების დროის ხაზი</h2>
+            <p>1914 წლიდან დღემდე</p>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <strong>1914</strong>
+                    <p>ბრაზილიისა და არგენტინის ნაკრებების პირველი შეხვედრა.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>1958</strong>
+                    <p>ბრაზილია პირველად ხდება მსოფლიო ჩემპიონი. 17 წლის პელე მსოფლიო ფეხბურთის ვარსკვლავი ხდება.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>1978</strong>
+                    <p>არგენტინა საკუთარ ქვეყანაში პირველად იგებს მსოფლიო ჩემპიონატს.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>1986</strong>
+                    <p>არგენტინა მეორედ ხდება მსოფლიო ჩემპიონი. დიეგო მარადონა ტურნირის ერთ-ერთი მთავარი ფიგურაა.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>2021</strong>
+                    <p>კოპა ამერიკის ფინალში არგენტინა ბრაზილიას 1:0 ამარცხებს.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>2022</strong>
+                    <p>არგენტინა მესამედ იგებს მსოფლიო ჩემპიონატს.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <strong>2026</strong>
+                    <p>ფეხბურთის გულშემატკივრები მსოფლიო ჩემპიონატს განსაკუთრებული ინტერესით ადევნებენ თვალს.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- HOCKEY -->
+    <!-- ================================================= -->
+
+    <div class="topic-content" id="hockey">
+
+        <section class="hockey-heading">
+            <h2>🏒 02 | ყინულის ჰოკეი</h2>
+            <p>ჩრდილოეთი და სამხრეთი ამერიკა</p>
+        </section>
+
+        <section class="sport-section hockey-section">
+            <h2>რატომ უყვართ კანადაში ჰოკეი ასე ძალიან?</h2>
+
+            <p>
+                ყინულის ჰოკეი განსაკუთრებით გავრცელებულია ჩრდილოეთ
+                ამერიკაში, ძირითადად კანადასა და ამერიკის შეერთებულ
+                შტატებში. კანადაში ის ქვეყნის კულტურაში მნიშვნელოვან
+                ადგილს იკავებს და ერთ-ერთ ეროვნულ სპორტად ითვლება.
+                აშშ-შიც სპორტი კარგად არის განვითარებული.
+            </p>
+
+            <p>
+                ჰოკეის თამაშისას თითო გუნდიდან მოედანზე ჩვეულებრივ
+                ექვსი მოთამაშეა. მატჩი სამი 20-წუთიანი პერიოდისგან შედგება.
+                მოთამაშეები ცდილობენ შაიბა მოწინააღმდეგის კარში შეაგდონ.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/hockey1.jpg" alt="ყინულის ჰოკეის მატჩი">
+                <figcaption>ყინულის ჰოკეი — ჩრდილოეთ ამერიკის ერთ-ერთი პოპულარული სპორტი</figcaption>
+            </figure>
+
+            <div class="hockey-fact">
+                <strong>იცოდი?</strong>
+                1994 წელს კანადამ ყინულის ჰოკეი ოფიციალურად ქვეყნის
+                ზამთრის ეროვნულ სპორტად გამოაცხადა.
+            </div>
+        </section>
+
+        <section class="sport-section hockey-section">
+            <h2>შეიძლება თუ არა ჰოკეი თბილ ქვეყნებში?</h2>
+
+            <p>
+                განსაკუთრებით ცნობილია ეროვნული ჰოკეის ლიგა (NHL),
+                რომელშიც კანადისა და აშშ-ის პროფესიონალური გუნდები
+                მონაწილეობენ. სამხრეთ ამერიკაში ყინულის ჰოკეი შედარებით
+                ნაკლებად პოპულარულია. ის ძირითადად არგენტინაში,
+                ბრაზილიასა და ჩილეში გვხვდება, სადაც არსებობს კლუბები
+                და ხელოვნური ყინულის მოედნები.
+            </p>
+
+            <p>
+                NHL 1917 წელს მონრეალში დაარსდა. ლიგის მთავარი
+                ჯილდო სახელგანთქმული სტენლის თასია.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/hockey2.jpg" alt="ჰოკეისტები კანადის ფორმებით">
+                <figcaption>კანადის ნაკრების მოთამაშეები ყინულის მოედანზე</figcaption>
+            </figure>
+
+            <div class="hockey-fact">
+                <strong>იცოდი?</strong>
+                NHL-ში 32 გუნდი მონაწილეობს — 25 ამერიკული და
+                7 კანადური.
+            </div>
+        </section>
+
+        <section class="sport-section hockey-section">
+            <h2>რა როლს თამაშობს კლიმატი?</h2>
+
+            <p>
+                ყინულის ჰოკეის გავრცელებაზე კლიმატი მნიშვნელოვან
+                გავლენას ახდენს. ჩრდილოეთ ამერიკის ცივ რეგიონებში
+                ბუნებრივი ყინულის პირობები ხელსაყრელია.
+                სამხრეთ ამერიკის ბევრ ნაწილში კი თბილი ამინდის გამო
+                ხელოვნური ყინულის მოედნებია საჭირო, რაც დიდ ხარჯებთან
+                არის დაკავშირებული.
+            </p>
+
+            <p>
+                ამიტომ სამხრეთ ამერიკაში ჰოკეი შედარებით ნაკლებად
+                არის გავრცელებული და სპორტული ინფრასტრუქტურის
+                განვითარება მნიშვნელოვან როლს თამაშობს.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/hockey3.jpg" alt="დახურული ყინულის ჰოკეის მოედანი">
+                <figcaption>თანამედროვე დახურული ყინულის მოედანი</figcaption>
+            </figure>
+
+            <div class="hockey-fact">
+                <strong>იცოდი?</strong>
+                ჰოკეის შაიბა ვულკანიზებული რეზინისგან მზადდება
+                და თამაშის წინ აცივებენ.
+            </div>
+        </section>
+
+        <section class="sport-section hockey-section">
+            <h2>შეჯამება</h2>
+
+            <p>
+                ყინულის ჰოკეი გაცილებით განვითარებულია ჩრდილოეთ
+                ამერიკაში, განსაკუთრებით კანადასა და აშშ-ში.
+                სამხრეთ ამერიკაში კი მისი გავრცელება კლიმატურ
+                პირობებსა და ხელოვნური ყინულის მოედნების არსებობაზეა
+                დამოკიდებული.
+            </p>
+        </section>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- SURFING -->
+    <!-- ================================================= -->
+
+    <div class="topic-content" id="surfing">
+
+        <section class="surfing-heading">
+            <h2>🏄 03 | სერფინგი</h2>
+            <p>ჩრდილოეთი და სამხრეთი ამერიკა</p>
+        </section>
+
+        <section class="sport-section surfing-section">
+            <h2>სად დაიბადა ტალღებზე სრიალი?</h2>
+
+            <p>
+                სერფინგი წყლის სპორტის სახეობაა, რომელიც ოკეანის
+                ტალღებზე სპეციალური დაფით გადაადგილებას გულისხმობს.
+                ის პოპულარულია სანაპიროებზე, სადაც ხელსაყრელი
+                ტალღები და კლიმატია.
+            </p>
+
+            <p>
+                ჰავაი სერფინგის ისტორიულ სამშობლოდ მიიჩნევა.
+                ჩრდილოეთ ამერიკაში სპორტი გავრცელებულია აშშ-ში,
+                განსაკუთრებით ჰავაის კუნძულებსა და კალიფორნიაში.
+                თანამედროვე სერფინგის პოპულარიზაციაში დიდი წვლილი
+                ჰავაელმა დიუკ კაჰანამოკუმ შეიტანა.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/surfing1.jpg" alt="სერფერი ოკეანის ტალღაზე">
+                <figcaption>სერფინგის ცნობილი ადგილები — ჰავაი და კალიფორნია</figcaption>
+            </figure>
+
+            <div class="surfing-fact">
+                <strong>იცოდი?</strong>
+                სერფინგი ოლიმპიურ თამაშებზე პირველად ტოკიოს
+                2020 წლის თამაშებზე გამოჩნდა, რომლებიც 2021 წელს ჩატარდა.
+            </div>
+        </section>
+
+        <section class="sport-section surfing-section">
+            <h2>კიდევ სად ელიან სერფერები იდეალურ ტალღას?</h2>
+
+            <p>
+                სერფინგი ასევე პოპულარულია მექსიკაში, კოსტა-რიკასა
+                და პანამაში. ეს სპორტი ხელს უწყობს ტურიზმის
+                განვითარებასა და უცხოელი ვიზიტორების მოზიდვას.
+                მისი გავრცელებისთვის მნიშვნელოვანია ოკეანესთან
+                სიახლოვე, ტალღები და შესაბამისი კლიმატი.
+            </p>
+
+            <p>
+                მექსიკის პუერტო-ესკონდიდო და კოსტა-რიკის პავონესი
+                სერფერებს შორის განსაკუთრებით ცნობილი ადგილებია.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/surfing2.jpg" alt="სერფერი დიდ ტალღაზე">
+                <figcaption>მექსიკა, კოსტა-რიკა და პანამა — სერფინგის პოპულარული მიმართულებები</figcaption>
+            </figure>
+
+            <div class="surfing-fact">
+                <strong>იცოდი?</strong>
+                სერფერი დაფას სპეციალურ ცვილს უსვამს, რათა
+                სველ ზედაპირზე ფეხი არ დაუსრიალდეს.
+            </div>
+        </section>
+
+        <section class="sport-section surfing-section">
+            <h2>რომელი ქვეყნები „იპყრობენ“ სამხრეთის ტალღებს?</h2>
+
+            <p>
+                სამხრეთ ამერიკაში სერფინგით განსაკუთრებით გამოირჩევა
+                ბრაზილია, პერუ, ჩილე და ეკვადორი. ბრაზილიას ძლიერი
+                სერფინგის ტრადიცია და მრავალი პროფესიონალი სპორტსმენი ჰყავს.
+            </p>
+
+            <p>
+                პერუ და ჩილე ცნობილია მაღალი ტალღებით, ხოლო
+                ეკვადორში სერფინგი განსაკუთრებით სანაპირო
+                ტურისტულ რეგიონებშია გავრცელებული.
+                ბრაზილიელი გაბრიელ მედინა სერფინგის სამგზის
+                მსოფლიო ჩემპიონია.
+            </p>
+
+            <figure class="article-photo">
+                <img src="images/surfing3.jpg" alt="სერფერი ყვითელი დაფით ტალღაზე">
+                <figcaption>სამხრეთ ამერიკა — სერფინგის მრავალფეროვანი სანაპიროები</figcaption>
+            </figure>
+
+            <div class="surfing-fact">
+                <strong>იცოდი?</strong>
+                პერუს ჩიკამა მსოფლიოში ერთ-ერთი ყველაზე გრძელი
+                ტალღით არის ცნობილი.
+            </div>
+        </section>
+
+        <section class="sport-section surfing-section">
+            <h2>შეჯამება</h2>
+
+            <p>
+                სერფინგი ორივე ამერიკაში პოპულარული სპორტია და
+                განსაკუთრებით განვითარებულია სანაპირო ქვეყნებში.
+                მისი გავრცელება დამოკიდებულია ოკეანესთან სიახლოვეზე,
+                ტალღების ხარისხსა და კლიმატურ პირობებზე.
+            </p>
+        </section>
+
+    </div>
 
 </main>
+
+
+<!-- FOOTER -->
 
 <footer>
     <h2>გეოფოკუსი 🌍</h2>
     <p>შეიცანი მსოფლიო, აღმოაჩინე მეტი!</p>
+
     <a href="https://www.instagram.com/geofocus.official/" target="_blank">
         @geofocus.official
     </a>
+
     <p class="copyright">© 2026 გეოფოკუსი. ყველა უფლება დაცულია.</p>
 </footer>
+
+
+<!-- TOPIC SELECTION SCRIPT -->
+
+<script>
+function showTopic(topicId, button) {
+
+    // ყველა თემის დამალვა
+    const sections = document.querySelectorAll('.topic-content');
+
+    sections.forEach(section => {
+        section.classList.remove('active');
+    });
+
+    // არჩეული თემის გამოჩენა
+    const selectedSection = document.getElementById(topicId);
+
+    if (selectedSection) {
+        selectedSection.classList.add('active');
+    }
+
+    // ყველა ღილაკიდან აქტიური მდგომარეობის მოხსნა
+    const buttons = document.querySelectorAll('.topic-button');
+
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // არჩეული ღილაკის მონიშვნა
+    button.classList.add('active');
+
+    // გვერდის შესაბამის ნაწილთან დაბრუნება
+    document.querySelector('.topic-menu').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+</script>
 
 </body>
 </html>

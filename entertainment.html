@@ -8,10 +8,6 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 .activities {
     width: 92%;
     max-width: 1150px;
@@ -22,7 +18,8 @@
     text-align: center;
     padding: 35px 20px;
     margin-bottom: 30px;
-    background: white;
+    background: linear-gradient(135deg, #ffffff, #f1f6fc);
+    border: 1px solid #e7edf5;
     border-radius: 18px;
     box-shadow: 0 4px 16px rgba(6,21,46,0.06);
 }
@@ -57,12 +54,30 @@
 }
 
 .activity-card {
+    position: relative;
+    overflow: hidden;
     background: white;
     padding: 28px;
     margin-bottom: 27px;
     border-radius: 18px;
     box-shadow: 0 4px 16px rgba(6,21,46,0.07);
     border: 1px solid #e8edf4;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.activity-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #174d91, #a52a38);
+}
+
+.activity-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(6,21,46,0.10);
 }
 
 .activity-card h2 {
@@ -100,13 +115,12 @@
     transform: translateY(-2px);
 }
 
-.activity-card input[type="text"],
-.activity-card input[type="number"] {
+.activity-card input[type="text"] {
     padding: 10px;
     border: 1px solid #bdc9d8;
     border-radius: 7px;
     width: 100%;
-    max-width: 260px;
+    max-width: 220px;
     margin: 5px 0;
     font-size: 14px;
     outline: none;
@@ -125,6 +139,7 @@
     line-height: 1.7;
 }
 
+/* ძეგლების ფოტოები */
 .monuments {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -135,14 +150,15 @@
 .monument {
     background: #f4f7fb;
     border-radius: 13px;
-    padding: 18px;
+    padding: 13px;
     border: 1px solid #e2e9f2;
-    text-align: center;
 }
 
-.monument-emoji {
-    font-size: 65px;
-    margin: 10px 0;
+.monument img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 9px;
 }
 
 .monument h3 {
@@ -156,6 +172,7 @@
     width: 100% !important;
 }
 
+/* კითხვები */
 .quiz-question {
     padding: 18px;
     background: #f4f7fb;
@@ -173,10 +190,11 @@
 }
 
 .quiz-question input {
-    width: auto !important;
+    width: auto;
     margin-right: 8px;
 }
 
+/* პირველი კროსვორდი */
 .crossword-scroll {
     width: 100%;
     overflow-x: auto;
@@ -195,6 +213,7 @@
 .crossword-cell {
     width: 32px;
     height: 32px;
+    position: relative;
 }
 
 .crossword-cell input {
@@ -215,6 +234,7 @@
 .crossword-cell input:focus {
     background: #e4efff;
     outline: 2px solid #174d91;
+    z-index: 2;
 }
 
 .crossword-number {
@@ -227,6 +247,7 @@
     pointer-events: none;
 }
 
+/* დამალული სიტყვები */
 .word-grid {
     display: grid;
     grid-template-columns: repeat(12, 36px);
@@ -268,6 +289,7 @@
     font-size: 14px;
 }
 
+/* გამოცანები და დროის მანქანა */
 .riddle {
     background: #f4f7fb;
     padding: 16px;
@@ -295,57 +317,157 @@
     font-size: 14px;
 }
 
+/* ამერიკის კროსვორდის კუბიკები */
+.america-crossword {
+    display: grid;
+    gap: 17px;
+    margin: 22px 0;
+}
+
+.america-word-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px;
+    background: #f4f7fb;
+    border: 1px solid #e2e9f2;
+    border-radius: 10px;
+}
+
+.america-word-label {
+    min-width: 95px;
+    color: #174d91;
+    font-weight: bold;
+}
+
+.america-cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.america-cell {
+    width: 31px !important;
+    height: 34px;
+    min-width: 0;
+    max-width: 31px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 16px !important;
+    font-weight: bold;
+    border: 1px solid #52647c !important;
+    border-radius: 3px !important;
+    background: white;
+}
+
+.america-cell:focus {
+    outline: 2px solid #174d91;
+    background: #e4efff;
+}
+
+.america-word-row.correct {
+    background: #eaf6ed;
+    border-color: #78b58a;
+}
+
+.america-word-row.incorrect {
+    background: #fff0f0;
+    border-color: #d99a9a;
+}
+
+.clue-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.clue-item {
+    background: #f4f7fb;
+    border: 1px solid #e5ebf3;
+    border-radius: 9px;
+    padding: 12px 15px;
+    line-height: 1.7;
+    color: #34465e;
+}
+
 .emoji-card {
     background: #f4f7fb;
     border: 1px solid #e2e9f2;
     border-radius: 12px;
-    padding: 18px;
-    margin: 15px 0;
-    text-align: center;
+    padding: 17px;
+    margin: 13px 0;
 }
 
-.emoji-line {
-    font-size: 36px;
-    letter-spacing: 8px;
-    margin: 12px 0;
+.emoji-symbols {
+    font-size: 30px;
+    letter-spacing: 7px;
+    margin-bottom: 10px;
 }
 
 .comic-line {
     background: #f4f7fb;
-    border-left: 4px solid #174d91;
-    border-radius: 9px;
+    border: 1px solid #e2e9f2;
     padding: 15px;
-    margin: 15px 0;
-}
-
-.comic-line textarea {
-    width: 100%;
-    min-height: 55px;
-    border: 1px solid #bdc9d8;
-    border-radius: 7px;
-    padding: 10px;
-    margin-top: 8px;
-    font-family: inherit;
-}
-
-.scramble-item {
-    background: #f4f7fb;
-    padding: 16px;
     border-radius: 10px;
     margin: 13px 0;
 }
 
-.answer-key {
-    display: none;
-    background: #edf5ff;
-    border: 1px solid #c9ddf5;
-    border-radius: 12px;
-    padding: 20px;
-    margin-top: 20px;
-    line-height: 2;
-    color: #174d91;
+.comic-line input {
+    display: block;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-top: 10px !important;
 }
 
+.scramble-item {
+    background: #f4f7fb;
+    border: 1px solid #e2e9f2;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 13px 0;
+}
+
+.scramble-letters {
+    color: #a52a38;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.answer-options label {
+    display: block;
+    margin: 9px 0;
+}
+
+.answer-options input {
+    width: auto !important;
+    margin-right: 8px !important;
+}
+
+.country-card {
+    background: #f4f7fb;
+    border: 1px solid #e2e9f2;
+    border-radius: 11px;
+    padding: 16px;
+    margin: 13px 0;
+}
+
+.country-card p {
+    margin: 5px 0;
+}
+
+.section-divider {
+    height: 1px;
+    background: #e4eaf2;
+    margin: 25px 0;
+}
+
+/* საბოლოო შედეგი */
 .score-box {
     display: none;
     margin-top: 20px;
@@ -357,6 +479,7 @@
     line-height: 1.8;
 }
 
+/* Footer */
 footer {
     background: #06152e;
     color: white;
@@ -430,6 +553,21 @@ footer a:hover {
         height: 27px;
         font-size: 12px;
     }
+
+    .america-cell {
+        width: 27px !important;
+        height: 30px;
+        max-width: 27px !important;
+        font-size: 14px !important;
+    }
+
+    .america-word-row {
+        gap: 8px;
+    }
+
+    .america-word-label {
+        width: 100%;
+    }
 }
 </style>
 </head>
@@ -454,52 +592,50 @@ footer a:hover {
 
     <div class="activity-intro">
         <h2>🌍 ✨ მოგზაურობა ცოდნის სამყაროში ✨ 🌍</h2>
-        <p>შეამოწმე შენი ცოდნა, ამოხსენი გამოცანები და იმოგზაურე გეოგრაფიის სამყაროში!</p>
+        <p>შეამოწმე შენი ცოდნა, ამოხსენი გამოცანები და იმოგზაურე დროისა და გეოგრაფიის სამყაროში!</p>
 
         <div class="activity-tags">
             <span>👥 დემოგრაფია</span>
             <span>🏙️ ურბანიზაცია</span>
             <span>⏳ დროში მოგზაურობა</span>
-            <span>🌎 ამერიკა</span>
-            <span>🧩 სახალისო დავალებები</span>
         </div>
     </div>
 
-    <!-- ძველი დავალება 1 -->
+    <!-- 1. ქალაქების გამოცნობა -->
 
     <section class="activity-card">
         <h2>1. 🏛️ გამოიცანი ქალაქი, ქვეყანა და ეპოქა!</h2>
-        <p>დააკვირდი ემოჯებს და შეავსე თითოეული ძეგლის შესახებ ინფორმაცია.</p>
+        <p>დააკვირდი ოთხ ფოტოს და შეავსე თითოეული ძეგლის შესახებ ინფორმაცია.</p>
 
         <div class="monuments">
 
             <div class="monument">
-                <div class="monument-emoji">🗼</div>
-                <h3>სიმბოლო 1</h3>
+                <img src="images/landmark1.jpg" alt="ეიფელის კოშკი">
+                <h3>ფოტო 1</h3>
                 <input type="text" id="city1" placeholder="ქალაქი">
                 <input type="text" id="country1" placeholder="ქვეყანა">
                 <input type="text" id="century1" placeholder="საუკუნე">
             </div>
 
             <div class="monument">
-                <div class="monument-emoji">🕌</div>
-                <h3>სიმბოლო 2</h3>
+                <img src="images/landmark2.jpg" alt="თაჯ-მაჰალი">
+                <h3>ფოტო 2</h3>
                 <input type="text" id="city2" placeholder="ქალაქი">
                 <input type="text" id="country2" placeholder="ქვეყანა">
                 <input type="text" id="century2" placeholder="საუკუნე">
             </div>
 
             <div class="monument">
-                <div class="monument-emoji">🏛️</div>
-                <h3>სიმბოლო 3</h3>
+                <img src="images/landmark3.jpg" alt="კოლიზეუმი">
+                <h3>ფოტო 3</h3>
                 <input type="text" id="city3" placeholder="ქალაქი">
                 <input type="text" id="country3" placeholder="ქვეყანა">
                 <input type="text" id="century3" placeholder="საუკუნე">
             </div>
 
             <div class="monument">
-                <div class="monument-emoji">🗽</div>
-                <h3>სიმბოლო 4</h3>
+                <img src="images/landmark4.jpg" alt="თავისუფლების ქანდაკება">
+                <h3>ფოტო 4</h3>
                 <input type="text" id="city4" placeholder="ქალაქი">
                 <input type="text" id="country4" placeholder="ქვეყანა">
                 <input type="text" id="century4" placeholder="საუკუნე">
@@ -515,12 +651,12 @@ footer a:hover {
             <p>1. რომელი ორი ძეგლია აგებული ერთსა და იმავე საუკუნეში?</p>
             <input type="text" id="bonus1" placeholder="შენი პასუხი">
 
-            <p>2. რომელ სიმბოლოზეა ნაჩვენები ყველაზე მრავალრიცხოვანი ქალაქი?</p>
+            <p>2. რომელ ფოტოზეა ნაჩვენები ყველაზე მრავალრიცხოვანი ქალაქი?</p>
             <input type="text" id="bonus2" placeholder="შენი პასუხი">
         </div>
     </section>
 
-    <!-- ძველი დავალება 2 -->
+    <!-- 2. ფაქტები -->
 
     <section class="activity-card">
         <h2>2. 🧠 ოთხი ცრუ ფაქტი, ერთი ჭეშმარიტება!</h2>
@@ -548,7 +684,7 @@ footer a:hover {
         <p class="activity-result" id="factsResult"></p>
     </section>
 
-    <!-- ძველი დავალება 3 -->
+    <!-- 3. ძველი კროსვორდი -->
 
     <section class="activity-card">
         <h2>3. 📝 გეოგრაფიული კროსვორდი</h2>
@@ -577,7 +713,7 @@ footer a:hover {
         <p class="activity-result" id="crossResult"></p>
     </section>
 
-    <!-- ძველი დავალება 4 -->
+    <!-- 4. დამალული სიტყვები -->
 
     <section class="activity-card">
         <h2>4. 🔎 იპოვე დამალული სიტყვები</h2>
@@ -591,7 +727,7 @@ footer a:hover {
         <button onclick="resetWordGrid()">თავიდან დაწყება</button>
     </section>
 
-    <!-- ძველი დავალება 5 -->
+    <!-- 5. გამოცანები -->
 
     <section class="activity-card">
         <h2>5. ❓ გამოიცანი, ვინ ვარ?</h2>
@@ -631,7 +767,7 @@ footer a:hover {
         <p class="activity-result" id="riddleResult"></p>
     </section>
 
-    <!-- ძველი დავალება 6 -->
+    <!-- 6. დროის მანქანა -->
 
     <section class="activity-card">
         <h2>6. ⏳ დროის მანქანა გაფუჭდა!</h2>
@@ -658,148 +794,92 @@ footer a:hover {
         </div>
 
         <div class="machine">
-            <b>⭐ ბონუსი: მოიფიქრე ერთი უცნაური რამ, რომელიც მომავალ ქალაქში შეიძლება არსებობდეს.</b>
+            <b>⭐ ბონუსი: მოიფიქრე ერთი უცნაური ან სასაცილო რამ, რომელიც მომავალ ქალაქში შეიძლება არსებობდეს.</b>
             <textarea placeholder="ჩაწერე შენი პასუხი..."></textarea>
         </div>
     </section>
 
-    <!-- ახალი თემა: ამერიკა -->
-
     <div class="activity-intro">
-        <h2>🌎 ამერიკა — გეოგრაფიული ჟურნალი</h2>
-        <p>მოემზადე საინტერესო და მხიარული მოგზაურობისთვის ჩრდილოეთ და სამხრეთ ამერიკაში!</p>
-        <p>ამ ნაწილში გელოდება კროსვორდი, კომიქსი, გამოცანები და სახალისო თამაშები.</p>
+        <h2>🌎 ამერიკა — ჩრდილოეთი და სამხრეთი</h2>
+        <p>მოემზადე ახალი მოგზაურობისთვის! ამ ნაწილში გაეცნობი ამერიკის გეოგრაფიას, ისტორიასა და კულტურას სახალისო დავალებების საშუალებით.</p>
         <div class="activity-tags">
-            <span>🧩 კროსვორდი</span>
-            <span>🌎 ქვეყნები</span>
-            <span>📜 ისტორია</span>
-            <span>💡 საინტერესო ფაქტები</span>
+            <span>🗺️ გეოგრაფია</span>
+            <span>🏛️ ისტორია</span>
+            <span>🎭 კულტურა</span>
+            <span>🌎 ამერიკა</span>
         </div>
     </div>
 
-    <!-- ახალი დავალება 7 -->
+    <!-- 7. ამერიკის კროსვორდი -->
 
     <section class="activity-card">
-        <h2>7. 🧩 აქტივობა 1 — კროსვორდი: ამერიკა</h2>
-        <p>წაიკითხე კითხვები და ჩაწერე შესაბამისი პასუხები.</p>
+        <h2>7. 🧩 კროსვორდი — ამერიკა</h2>
+        <p>წაიკითხე კითხვები და პასუხები ასო-ასო ჩაწერე კუბიკებში. თითო კუბიკში მხოლოდ ერთი ასო უნდა იყოს.</p>
 
         <h3>ჰორიზონტალურად</h3>
 
-        <div class="scramble-item">
-            <b>3.</b> რომელია სამხრეთ ამერიკის ყველაზე მაღალი მწვერვალი?
-            <br><input type="text" id="am3" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>4.</b> რომელი მოგზაურის ექსპედიციამ მიაღწია ამერიკას 1492 წელს?
-            <br><input type="text" id="am4" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>6.</b> რომელია ჩრდილოეთ ამერიკის უდიდესი კუნძული?
-            <br><input type="text" id="am6" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>7.</b> რომელია ჩრდილოეთ ამერიკის ფართობით ყველაზე დიდი ქვეყანა?
-            <br><input type="text" id="am7" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>8.</b> რომელია კანადის ერთ-ერთი ოფიციალური ენა ინგლისურის გარდა?
-            <br><input type="text" id="am8" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>11.</b> რომელი სრუტე ჰყოფს ჩრდილოეთ ამერიკასა და აზიას?
-            <br><input type="text" id="am11" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>12.</b> რომელია სამხრეთ ამერიკის ფართობით ყველაზე დიდი ქვეყანა?
-            <br><input type="text" id="am12" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>13.</b> რომელი ცივილიზაციის დედაქალაქი იყო ტენოჩტიტლანი?
-            <br><input type="text" id="am13" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>14.</b> რა ეწოდება ენების წარმოშობისა და განვითარების შემსწავლელ მეცნიერებას?
-            <br><input type="text" id="am14" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>15.</b> რომელი არხი აკავშირებს ატლანტიკისა და წყნარ ოკეანეებს?
-            <br><input type="text" id="am15" placeholder="პასუხი">
+        <div class="clue-list">
+            <div class="clue-item"><b>3.</b> რომელია სამხრეთ ამერიკის ყველაზე მაღალი მწვერვალი?</div>
+            <div class="clue-item"><b>4.</b> რომელი მოგზაურის ექსპედიციამ მიაღწია ამერიკას 1492 წელს?</div>
+            <div class="clue-item"><b>6.</b> რომელია ჩრდილოეთ ამერიკის უდიდესი კუნძული?</div>
+            <div class="clue-item"><b>7.</b> რომელია ჩრდილოეთ ამერიკის ფართობით ყველაზე დიდი ქვეყანა?</div>
+            <div class="clue-item"><b>8.</b> რომელი ენაა კანადის ერთ-ერთი ოფიციალური ენა ინგლისურის გარდა?</div>
+            <div class="clue-item"><b>11.</b> რომელი სრუტე ჰყოფს ჩრდილოეთ ამერიკასა და აზიას?</div>
+            <div class="clue-item"><b>12.</b> რომელია სამხრეთ ამერიკის ფართობით ყველაზე დიდი ქვეყანა?</div>
+            <div class="clue-item"><b>13.</b> რომელი ცივილიზაციის დედაქალაქი იყო ტენოჩტიტლანი?</div>
+            <div class="clue-item"><b>14.</b> რა ეწოდება ენების წარმოშობისა და განვითარების შემსწავლელ მეცნიერებას?</div>
+            <div class="clue-item"><b>15.</b> რომელი არხი აკავშირებს ატლანტიკისა და წყნარ ოკეანეებს?</div>
         </div>
 
         <h3>ვერტიკალურად</h3>
 
-        <div class="scramble-item">
-            <b>1.</b> რა ეწოდება ამერიკის თავდაპირველ მოსახლეობას?
-            <br><input type="text" id="amv1" placeholder="პასუხი">
+        <div class="clue-list">
+            <div class="clue-item"><b>1.</b> რა ეწოდება ამერიკის თავდაპირველ მოსახლეობას?</div>
+            <div class="clue-item"><b>2.</b> რომელი მდინარეა სამხრეთ ამერიკაში ყველაზე წყალუხვი?</div>
+            <div class="clue-item"><b>5.</b> რა ჰქვია სამხრეთ ამერიკის დასავლეთ ნაწილში მდებარე მთათა სისტემას?</div>
+            <div class="clue-item"><b>7.</b> რომელი მკვიდრი ენაა გავრცელებული პერუსა და ბოლივიაში?</div>
+            <div class="clue-item"><b>9.</b> რომელ ქვეყანაში მდებარეობს ატაკამას უდაბნო?</div>
+            <div class="clue-item"><b>10.</b> რომელია სამხრეთ ამერიკის უდიდესი ტბა?</div>
         </div>
 
-        <div class="scramble-item">
-            <b>2.</b> რომელი მდინარეა სამხრეთ ამერიკაში ყველაზე წყალუხვი?
-            <br><input type="text" id="amv2" placeholder="პასუხი">
-        </div>
+        <div class="section-divider"></div>
 
-        <div class="scramble-item">
-            <b>5.</b> რა ჰქვია სამხრეთ ამერიკის დასავლეთ ნაწილში მდებარე მთათა სისტემას?
-            <br><input type="text" id="amv5" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>7.</b> რომელი მკვიდრი ენაა გავრცელებული პერუსა და ბოლივიაში?
-            <br><input type="text" id="amv7" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>9.</b> რომელ ქვეყანაში მდებარეობს ატაკამას უდაბნო?
-            <br><input type="text" id="amv9" placeholder="პასუხი">
-        </div>
-
-        <div class="scramble-item">
-            <b>10.</b> რომელია სამხრეთ ამერიკის უდიდესი ტბა?
-            <br><input type="text" id="amv10" placeholder="პასუხი">
-        </div>
+        <div class="america-crossword" id="americaCrossword"></div>
 
         <button onclick="checkAmericaCrossword()">პასუხების შემოწმება</button>
+        <button onclick="clearAmericaCrossword()">გასუფთავება</button>
         <p class="activity-result" id="americaCrossResult"></p>
     </section>
 
-    <!-- ახალი დავალება 8 -->
+    <!-- 8. გამოიცანი ქვეყანა სიმბოლოებით -->
 
     <section class="activity-card">
-        <h2>8. 🌎 აქტივობა 2 — გამოიცანი ქვეყანა სიმბოლოებით</h2>
-        <p>დააკვირდი ემოჯებს და გამოიცანი, რომელ ქვეყანას უკავშირდება ისინი.</p>
+        <h2>8. 🌎 გამოიცანი ქვეყანა სიმბოლოებით</h2>
+        <p>დააკვირდი სიმბოლოებს და გამოიცანი, რომელ ქვეყანას უკავშირდება თითოეული მათგანი.</p>
 
         <div class="emoji-card">
-            <div class="emoji-line">🦙 ⛰️ 🏛️</div>
+            <div class="emoji-symbols">🦙 🏔️ 🏛️</div>
             <b>ბარათი 1:</b>
             <p>რომელ ქვეყანაში ცხოვრობენ ლამები და მდებარეობს მაჩუ-პიქჩუ?</p>
             <input type="text" id="symbol1" placeholder="ქვეყანა">
         </div>
 
         <div class="emoji-card">
-            <div class="emoji-line">🟩 🟨 ⚽</div>
+            <div class="emoji-symbols">🌳 💛 ⚽</div>
             <b>ბარათი 2:</b>
             <p>რომელი ქვეყნის დროშაზეა გამოსახული მწვანე ფონი და ყვითელი რომბი?</p>
             <input type="text" id="symbol2" placeholder="ქვეყანა">
         </div>
 
         <div class="emoji-card">
-            <div class="emoji-line">🗽 🦅 🎬</div>
+            <div class="emoji-symbols">🗽 🎬 🦅</div>
             <b>ბარათი 3:</b>
             <p>რომელ ქვეყანაში მდებარეობს თავისუფლების ქანდაკება?</p>
             <input type="text" id="symbol3" placeholder="ქვეყანა">
         </div>
 
         <div class="emoji-card">
-            <div class="emoji-line">☀️ 🇦🇷 💃</div>
+            <div class="emoji-symbols">☀️ 🇦🇷 💃</div>
             <b>ბარათი 4:</b>
             <p>რომელი ქვეყნის დროშაზეა გამოსახული მაისის მზე?</p>
             <input type="text" id="symbol4" placeholder="ქვეყანა">
@@ -809,108 +889,101 @@ footer a:hover {
         <p class="activity-result" id="symbolResult"></p>
     </section>
 
-    <!-- ახალი დავალება 9 -->
+    <!-- 9. კომიქსი -->
 
     <section class="activity-card">
-        <h2>9. 🎭 აქტივობა 3 — წარსული ამბები კომიქსად</h2>
-        <p>კონკისტადორები — ბუშტებში თავად ჩაწერე ფრაზები. ქვემოთ სიტყვები არეულია: დაალაგე ისინი სწორად და ჩაწერე შესაბამის ხაზზე.</p>
+        <h2>9. 🎭 წარსული ამბები კომიქსად</h2>
+        <p>წარმოიდგინე, რომ ისტორიული კომიქსის ავტორი ხარ. დაალაგე არეული სიტყვები სწორ წინადადებებად და ჩაწერე პასუხები.</p>
 
         <div class="comic-line">
-            <b>1. 🧭 მოგზაური:</b>
-            <p>ახალი | და | აღმოჩენა | წინ | გველოდება! | მიწებისა | სიმდიდრის</p>
-            <textarea id="comic1" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>1. ახალი | და | აღმოჩენა | წინ | გველოდება! | მიწებისა | სიმდიდრის</b>
+            <input type="text" id="comic1" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
         <div class="comic-line">
-            <b>2. 👑 კონკისტადორი:</b>
-            <p>ეს | მიწები | სახელით | უნდა | დავიპყროთ! | ესპანეთის | ჩვენ</p>
-            <textarea id="comic2" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>2. ეს | მიწები | სახელით | უნდა | დავიპყროთ! | ესპანეთის | ჩვენ</b>
+            <input type="text" id="comic2" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
         <div class="comic-line">
-            <b>3. 🧑 მკვიდრი მოსახლეობა:</b>
-            <p>და | ჩვენგან? | რა | გსურთ | ხართ | ვინ</p>
-            <textarea id="comic3" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>3. და | ჩვენგან? | რა | გსურთ | ხართ | ვინ</b>
+            <input type="text" id="comic3" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
         <div class="comic-line">
-            <b>4. 🪙 კონკისტადორი:</b>
-            <p>და | გაჩვენებთ | ოქროთ | თქვენი | სიმდიდრე!</p>
-            <textarea id="comic4" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>4. და | გაჩვენებთ | ოქროთ | თქვენი | სიმდიდრე!</b>
+            <input type="text" id="comic4" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
         <div class="comic-line">
-            <b>5. 🏺 მკვიდრი მოსახლეობა:</b>
-            <p>ჩვენი | ეს | განძია! | ხალხის</p>
-            <textarea id="comic5" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>5. ჩვენი | ეს | განძია! | ხალხის</b>
+            <input type="text" id="comic5" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
         <div class="comic-line">
-            <b>6. ⚔️ მთხრობელი:</b>
-            <p>გვიწევს! | მოსახლეობა | ადგილობრივი | წინააღმდეგობას</p>
-            <textarea id="comic6" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>6. გვიწევს! | მოსახლეობა | ადგილობრივი | წინააღმდეგობას</b>
+            <input type="text" id="comic6" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
         <div class="comic-line">
-            <b>7. ⛪ კონკისტადორი:</b>
-            <p>მიწებზე. | გავრცელება | მიზანია | ამ | ჩვენი | ქრისტიანობის</p>
-            <textarea id="comic7" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>7. მიწებზე. | გავრცელება | მიზანია | ამ | ჩვენი | ქრისტიანობის</b>
+            <input type="text" id="comic7" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
         <div class="comic-line">
-            <b>8. 📜 ისტორიკოსი:</b>
-            <p>დაპყრობებმა | ცხოვრება | მოსახლეობის | კოლონიზაცია, | დაიწყო | ესპანელთა | გავლენა | კონტინენტის | ისტორიაზე | დიდი | ამერიკის | რომელმაც | მკვიდრი | მოახდინა. | შეცვალა.</p>
-            <textarea id="comic8" placeholder="დაალაგე სიტყვები..."></textarea>
+            <b>8. დაპყრობებმა | ცხოვრება | მოსახლეობის | კოლონიზაცია, | დაიწყო | ესპანელთა | გავლენა | კონტინენტის | ისტორიაზე | დიდი | ამერიკის | რომელმაც | მკვიდრი | მოახდინა. | შეცვალა.</b>
+            <input type="text" id="comic8" placeholder="ჩაწერე სწორი წინადადება">
         </div>
 
-        <p class="activity-result">ეს დავალება შემოქმედებითია — შეადარე შენი წინადადებები პასუხების განყოფილებას.</p>
+        <button onclick="checkComic()">პასუხების შემოწმება</button>
+        <p class="activity-result" id="comicResult"></p>
     </section>
 
-    <!-- ახალი დავალება 10 -->
+    <!-- 10. არეული ასოები -->
 
     <section class="activity-card">
-        <h2>10. 🔤 აქტივობა 4 — არეული ასოები</h2>
-        <p>წაიკითხე განმარტება და ასოებისგან შეადგინე სწორი სიტყვა.</p>
+        <h2>10. 🔤 არეული ასოები</h2>
+        <p>წაიკითხე განმარტება და მოცემული ასოებისგან შეადგინე სწორი სიტყვა.</p>
 
         <div class="scramble-item">
             <b>1.</b> ესპანელი დამპყრობლები, რომლებმაც ამერიკის ტერიტორიების დაპყრობაში მიიღეს მონაწილეობა.
-            <p>ასოები: ი, ო, ბ, ო, კ, ე, კ, ტ, ნ, ს, დ, რ, ი, ა</p>
-            <input type="text" id="scramble1" placeholder="შენი პასუხი">
+            <div class="scramble-letters">ი, ო, ბ, ო, კ, ე, კ, ტ, ნ, ს, დ, რ, ი, ა</div>
+            <input type="text" id="scramble1" placeholder="სიტყვა">
         </div>
 
         <div class="scramble-item">
             <b>2.</b> დამოკიდებული ტერიტორია, რომელსაც სხვა სახელმწიფო მართავს.
-            <p>ასოები: ო, კ, ი, ნ, ო, ა, ლ</p>
-            <input type="text" id="scramble2" placeholder="შენი პასუხი">
+            <div class="scramble-letters">ო, კ, ი, ნ, ო, ა, ლ</div>
+            <input type="text" id="scramble2" placeholder="სიტყვა">
         </div>
 
         <div class="scramble-item">
             <b>3.</b> ადამიანი, რომელიც რელიგიის გავრცელებას ემსახურება.
-            <p>ასოები: ი, მ, რ, ო, ე, ნ, ს, ი, ი</p>
-            <input type="text" id="scramble3" placeholder="შენი პასუხი">
+            <div class="scramble-letters">ი, მ, რ, ო, ე, ნ, ს, ი, ი</div>
+            <input type="text" id="scramble3" placeholder="სიტყვა">
         </div>
 
         <div class="scramble-item">
             <b>4.</b> ძველი ცივილიზაცია ცენტრალურ ამერიკაში.
-            <p>ასოები: ა, ი, მ, ა</p>
-            <input type="text" id="scramble4" placeholder="შენი პასუხი">
+            <div class="scramble-letters">ა, ი, მ, ა</div>
+            <input type="text" id="scramble4" placeholder="სიტყვა">
         </div>
 
         <div class="scramble-item">
             <b>5.</b> შერეული წარმოშობის ადამიანი, ევროპელისა და მკვიდრი ამერიკელის შთამომავალი.
-            <p>ასოები: ი, მ, ე, ო, ს, ტ, ს</p>
-            <input type="text" id="scramble5" placeholder="შენი პასუხი">
+            <div class="scramble-letters">ი, მ, ე, ო, ს, ტ, ს</div>
+            <input type="text" id="scramble5" placeholder="სიტყვა">
         </div>
 
         <button onclick="checkScramble()">პასუხების შემოწმება</button>
         <p class="activity-result" id="scrambleResult"></p>
     </section>
 
-    <!-- ახალი დავალება 11 -->
+    <!-- 11. მითია თუ რეალობა -->
 
     <section class="activity-card">
-        <h2>11. 💡 აქტივობა 5 — მითია თუ რეალობა?</h2>
-        <p>წაიკითხე თითოეული მტკიცებულება და გადაწყვიტე: რეალობაა თუ მითი?</p>
+        <h2>11. 🧠 მითია თუ რეალობა?</h2>
+        <p>წაიკითხე თითოეული მტკიცებულება და გადაწყვიტე, რეალობაა თუ მითი.</p>
 
         <div id="mythQuestions"></div>
 
@@ -918,37 +991,33 @@ footer a:hover {
         <p class="activity-result" id="mythResult"></p>
     </section>
 
-    <!-- ახალი დავალება 12 -->
+    <!-- 12. გამოიცანი ქვეყანა -->
 
     <section class="activity-card">
-        <h2>12. 🗺️ აქტივობა 6 — გამოიცანი ქვეყანა!</h2>
+        <h2>12. 🗺️ გამოიცანი ქვეყანა!</h2>
         <p>წაიკითხე სამი მინიშნება თითოეულ ქვეყანაზე და გამოიცანი, რომელია ის.</p>
 
-        <div class="emoji-card">
-            <div class="emoji-line">🎭 ⚽ 🎉</div>
-            <b>ბარათი 1:</b>
-            <p>კარნავალი, სამბა, ფეხბურთი.</p>
+        <div class="country-card">
+            <b>ბარათი 1</b>
+            <p>კარნავალი • სამბა • ფეხბურთი</p>
             <input type="text" id="countryGuess1" placeholder="ქვეყანა">
         </div>
 
-        <div class="emoji-card">
-            <div class="emoji-line">🎬 🗽 🦅</div>
-            <b>ბარათი 2:</b>
-            <p>ჰოლივუდი, კინო, თავისუფლების ქანდაკება.</p>
+        <div class="country-card">
+            <b>ბარათი 2</b>
+            <p>ჰოლივუდი • კინო • თავისუფლების ქანდაკება</p>
             <input type="text" id="countryGuess2" placeholder="ქვეყანა">
         </div>
 
-        <div class="emoji-card">
-            <div class="emoji-line">💃 ⚽ 🇦🇷</div>
-            <b>ბარათი 3:</b>
-            <p>ტანგო, ბუენოს-აირესი, ფეხბურთი.</p>
+        <div class="country-card">
+            <b>ბარათი 3</b>
+            <p>ტანგო • ბუენოს-აირესი • ფეხბურთი</p>
             <input type="text" id="countryGuess3" placeholder="ქვეყანა">
         </div>
 
-        <div class="emoji-card">
-            <div class="emoji-line">🌮 🎺 🎊</div>
-            <b>ბარათი 4:</b>
-            <p>მარიაჩი, ტაკო, ფერადი დღესასწაულები.</p>
+        <div class="country-card">
+            <b>ბარათი 4</b>
+            <p>მარიაჩი • ტაკო • ფერადი დღესასწაულები</p>
             <input type="text" id="countryGuess4" placeholder="ქვეყანა">
         </div>
 
@@ -956,85 +1025,44 @@ footer a:hover {
         <p class="activity-result" id="countryGuessResult"></p>
     </section>
 
-    <!-- ახალი დავალება 13 -->
+    <!-- 13. ვინ ვარ მე -->
 
     <section class="activity-card">
-        <h2>13. 🌎 აქტივობა 7 — ვინ ვარ მე?</h2>
+        <h2>13. 🌎 ვინ ვარ მე?</h2>
         <p>წაიკითხე მინიშნებები და დაასახელე ქვეყანა.</p>
 
-        <div class="riddle">
-            <b>ბარათი 1:</b>
+        <div class="country-card">
+            <b>ბარათი 1</b>
             <p>ჩემი დედაქალაქია ვაშინგტონი. ჩემს ტერიტორიაზე მდებარეობს თავისუფლების ქანდაკება. ცნობილი ვარ ჰოლივუდით.</p>
             <input type="text" id="who1" placeholder="მე ვარ...">
         </div>
 
-        <div class="riddle">
-            <b>ბარათი 2:</b>
+        <div class="country-card">
+            <b>ბარათი 2</b>
             <p>ჩემს დროშაზე ნეკერჩხლის ფოთოლია. ჩემი დედაქალაქია ოტავა.</p>
             <input type="text" id="who2" placeholder="მე ვარ...">
         </div>
 
-        <div class="riddle">
-            <b>ბარათი 3:</b>
+        <div class="country-card">
+            <b>ბარათი 3</b>
             <p>ჩემი დედაქალაქია მეხიკო. ჩემთან მდებარეობს უძველესი მაიას ნაგებობები.</p>
             <input type="text" id="who3" placeholder="მე ვარ...">
         </div>
 
-        <div class="riddle">
-            <b>ბარათი 4:</b>
+        <div class="country-card">
+            <b>ბარათი 4</b>
             <p>ჩემი დედაქალაქია ბრაზილია. ცნობილი ვარ ფეხბურთითა და კარნავალით.</p>
             <input type="text" id="who4" placeholder="მე ვარ...">
         </div>
 
-        <div class="riddle">
-            <b>ბარათი 5:</b>
+        <div class="country-card">
+            <b>ბარათი 5</b>
             <p>ჩემთან მდებარეობს მაჩუ-პიქჩუ. ანდების მთები ჩემს ტერიტორიაზეა.</p>
             <input type="text" id="who5" placeholder="მე ვარ...">
         </div>
 
         <button onclick="checkWho()">პასუხების შემოწმება</button>
         <p class="activity-result" id="whoResult"></p>
-    </section>
-
-    <!-- ახალი დავალება 14 -->
-
-    <section class="activity-card">
-        <h2>14. 📖 ყველა პასუხი — აქტივობების მიხედვით</h2>
-        <p>როდესაც ყველა დავალებას დაასრულებ, გახსენი პასუხები და გადაამოწმე შენი ცოდნა.</p>
-
-        <button onclick="toggleAnswers()">პასუხების ნახვა / დამალვა</button>
-
-        <div class="answer-key" id="answerKey">
-
-            <h3>1. კროსვორდი — ამერიკა</h3>
-            <p><b>ჰორიზონტალურად:</b> 3. აკონკაგუა; 4. კოლუმბი; 6. გრენლანდია; 7. კანადა; 8. ფრანგული; 11. ბერინგის; 12. ბრაზილია; 13. აცტეკები; 14. ლინგვისტიკა; 15. პანამა.</p>
-            <p><b>ვერტიკალურად:</b> 1. ინდიელები; 2. ამაზონი; 5. ანდები; 7. კეჩუა; 9. ჩილე; 10. ტიტიკაკა.</p>
-
-            <h3>2. გამოცნობა სიმბოლოებით</h3>
-            <p>1. პერუ; 2. ბრაზილია; 3. აშშ; 4. არგენტინა.</p>
-
-            <h3>3. კომიქსი</h3>
-            <p>ბუშტები ცარიელია და ბავშვები თავად წერენ. ქვემოთ არეული სიტყვებიდან სწორი ფრაზები უნდა შეადგინონ.</p>
-
-            <h3>4. არეული ასოები</h3>
-            <p>1. კონკისტადორები; 2. კოლონია; 3. მისიონერი; 4. მაია; 5. მესტისო.</p>
-
-            <h3>5. მითია თუ რეალობა?</h3>
-            <p>1. რეალობა; 2. მითი; 3. რეალობა; 4. მითი; 5. რეალობა; 6. რეალობა; 7. მითი; 8. რეალობა; 9. რეალობა; 10. მითი.</p>
-
-            <h3>6. გამოიცანი ქვეყანა!</h3>
-            <p>1. ბრაზილია; 2. აშშ; 3. არგენტინა; 4. მექსიკა.</p>
-
-            <h3>7. ვინ ვარ მე?</h3>
-            <p>1. აშშ; 2. კანადა; 3. მექსიკა; 4. ბრაზილია; 5. პერუ.</p>
-
-            <h3>8. ძველი დავალებების პასუხები</h3>
-            <p><b>ქალაქები:</b> პარიზი — საფრანგეთი; აგრა — ინდოეთი; რომი — იტალია; ნიუ-იორკი — აშშ.</p>
-            <p><b>დემოგრაფია:</b> სწორი პასუხია პირველი. <b>ურბანიზაცია:</b> სწორი პასუხია მეორე.</p>
-            <p><b>კროსვორდი:</b> აღწერა, ეპოქა, ურბანიზაცია, მიგრაცია, თბილისი, ათასწლეული, დემოგრაფია, მეგაპოლისი, შობადობა, საუკუნე.</p>
-            <p><b>გამოცანები:</b> მოსახლეობის აღწერა, ურბანიზაცია, დროის მანქანა, მიგრაცია, საუკუნე, ათასწლეული.</p>
-
-        </div>
     </section>
 
 </main>
@@ -1053,22 +1081,19 @@ function normalize(value) {
         .replaceAll(" ", "")
         .replaceAll("-", "")
         .replaceAll("–", "")
-        .replaceAll("—", "")
-        .replaceAll(".", "");
+        .replaceAll(".", "")
+        .replaceAll("!", "")
+        .replaceAll(",", "");
 }
 
-function matches(value, answers) {
-    return answers.some(answer => normalize(value) === normalize(answer));
-}
-
-// ძველი დავალება 1 — ძეგლები
+// 1. ძეგლების პასუხები
 
 function checkMonuments() {
     const answers = [
         {city:["პარიზი"], country:["საფრანგეთი"], century:["მე-19","19","19-ე","მეცხრამეტე"]},
         {city:["აგრა"], country:["ინდოეთი"], century:["მე-17","17","17-ე","მეჩვიდმეტე"]},
         {city:["რომი"], country:["იტალია"], century:["პირველი","1","I"]},
-        {city:["ნიუიორკი"], country:["აშშ","ამერიკა","ამერიკისშეერთებულიშტატები"], century:["მე-19","19","19-ე","მეცხრამეტე"]}
+        {city:["ნიუიორკი","ნიუ იორკი"], country:["აშშ","ამერიკა","ამერიკისშეერთებულიშტატები"], century:["მე-19","19","19-ე","მეცხრამეტე"]}
     ];
 
     let score = 0;
@@ -1076,16 +1101,18 @@ function checkMonuments() {
     answers.forEach((answer, index) => {
         const n = index + 1;
 
-        if (matches(document.getElementById("city" + n).value, answer.city)) score++;
-        if (matches(document.getElementById("country" + n).value, answer.country)) score++;
-        if (matches(document.getElementById("century" + n).value, answer.century)) score++;
+        if (answer.city.some(item => normalize(item) === normalize(document.getElementById("city" + n).value))) score++;
+        if (answer.country.some(item => normalize(item) === normalize(document.getElementById("country" + n).value))) score++;
+
+        const century = normalize(document.getElementById("century" + n).value);
+        if (answer.century.some(item => normalize(item) === century)) score++;
     });
 
     document.getElementById("monumentResult").textContent =
         "შენი შედეგია: " + score + " / 12 სწორი პასუხი.";
 }
 
-// ძველი დავალება 2 — ფაქტები
+// 2. ფაქტების შემოწმება
 
 function checkFacts() {
     const demo = document.querySelector('input[name="demo"]:checked');
@@ -1105,7 +1132,7 @@ function checkFacts() {
         "შენი შედეგია: " + score + " / 2 სწორი პასუხი.";
 }
 
-// ძველი დავალება 3 — კროსვორდი
+// 3. ძველი კროსვორდი
 
 const crosswordEntries = [
     {number:"1", direction:"A", row:0, col:8, word:"აღწერა"},
@@ -1203,7 +1230,9 @@ function checkCrossword() {
             answer += input ? input.value : "";
         });
 
-        if (normalize(answer) === normalize(entry.word)) score++;
+        if (normalize(answer) === normalize(entry.word)) {
+            score++;
+        }
     });
 
     document.getElementById("crossResult").textContent =
@@ -1218,7 +1247,7 @@ function clearCrossword() {
     document.getElementById("crossResult").textContent = "";
 }
 
-// ძველი დავალება 4 — დამალული სიტყვები
+// 4. დამალული სიტყვები
 
 const letters = [
     "ფ კ ჩ დ ე ზ ყ დ ჰ ო გ ვ",
@@ -1313,7 +1342,7 @@ function updateFoundWords() {
     output.textContent = [...foundWords].join(" • ");
 
     if (foundWords.size === hiddenWords.length) {
-        output.textContent += " — გილოცავ! ყველა სიტყვა იპოვე!";
+        output.textContent += " — გილოცავ! ყველა სიტყვა იპოვე! 🎉";
     }
 }
 
@@ -1328,7 +1357,7 @@ function resetWordGrid() {
     updateFoundWords();
 }
 
-// ძველი დავალება 5 — გამოცანები
+// 5. გამოცანები
 
 function checkRiddles() {
     const answers = {
@@ -1343,9 +1372,9 @@ function checkRiddles() {
     let score = 0;
 
     for (const id in answers) {
-        const value = document.getElementById(id).value;
+        const value = normalize(document.getElementById(id).value);
 
-        if (answers[id].some(answer => normalize(answer) === normalize(value))) {
+        if (answers[id].some(answer => normalize(answer) === value)) {
             score++;
         }
     }
@@ -1354,20 +1383,20 @@ function checkRiddles() {
         "სწორია " + score + " პასუხი 6-დან.";
 }
 
-// ახალი დავალება 7 — ამერიკის კროსვორდი
+// 7. ამერიკის კროსვორდი
 
 const americaAnswers = {
     am3: ["აკონკაგუა"],
-    am4: ["კოლუმბი", "ქრისტეფორეკოლუმბი"],
+    am4: ["კოლუმბი"],
     am6: ["გრენლანდია"],
     am7: ["კანადა"],
     am8: ["ფრანგული"],
-    am11: ["ბერინგის", "ბერინგისსრუტე"],
+    am11: ["ბერინგის"],
     am12: ["ბრაზილია"],
-    am13: ["აცტეკები", "აცტეკთა"],
+    am13: ["აცტეკები"],
     am14: ["ლინგვისტიკა"],
-    am15: ["პანამა", "პანამისარხი"],
-    amv1: ["ინდიელები", "მკვიდრიამერიკელები"],
+    am15: ["პანამა"],
+    amv1: ["ინდიელები"],
     amv2: ["ამაზონი"],
     amv5: ["ანდები"],
     amv7: ["კეჩუა"],
@@ -1375,21 +1404,135 @@ const americaAnswers = {
     amv10: ["ტიტიკაკა"]
 };
 
-function checkAmericaCrossword() {
-    let score = 0;
-    const total = Object.keys(americaAnswers).length;
+const americaClueLabels = {
+    am3: "ჰორიზონტალური 3",
+    am4: "ჰორიზონტალური 4",
+    am6: "ჰორიზონტალური 6",
+    am7: "ჰორიზონტალური 7",
+    am8: "ჰორიზონტალური 8",
+    am11: "ჰორიზონტალური 11",
+    am12: "ჰორიზონტალური 12",
+    am13: "ჰორიზონტალური 13",
+    am14: "ჰორიზონტალური 14",
+    am15: "ჰორიზონტალური 15",
+    amv1: "ვერტიკალური 1",
+    amv2: "ვერტიკალური 2",
+    amv5: "ვერტიკალური 5",
+    amv7: "ვერტიკალური 7",
+    amv9: "ვერტიკალური 9",
+    amv10: "ვერტიკალური 10"
+};
 
-    for (const id in americaAnswers) {
-        const value = document.getElementById(id).value;
+const americaCrossword = document.getElementById("americaCrossword");
+const americaWordCells = {};
 
-        if (matches(value, americaAnswers[id])) score++;
+Object.keys(americaAnswers).forEach(id => {
+    const row = document.createElement("div");
+    row.className = "america-word-row";
+    row.dataset.word = id;
+
+    const label = document.createElement("div");
+    label.className = "america-word-label";
+    label.textContent = americaClueLabels[id];
+
+    const cells = document.createElement("div");
+    cells.className = "america-cells";
+
+    americaWordCells[id] = [];
+
+    const length = [...americaAnswers[id][0]].length;
+
+    for (let i = 0; i < length; i++) {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 1;
+        input.className = "america-cell";
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", "ასო " + (i + 1));
+
+        input.addEventListener("input", () => {
+            input.value = [...input.value].slice(-1)[0] || "";
+            input.value = input.value.toLowerCase();
+
+            const allInputs = [...americaCrossword.querySelectorAll(".america-cell")];
+            const index = allInputs.indexOf(input);
+
+            if (input.value && allInputs[index + 1]) {
+                allInputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener("keydown", event => {
+            if (event.key === "Backspace" && !input.value) {
+                const index = americaWordCells[id].indexOf(input);
+                if (americaWordCells[id][index - 1]) {
+                    americaWordCells[id][index - 1].focus();
+                }
+            }
+
+            if (event.key === "ArrowLeft") {
+                const index = americaWordCells[id].indexOf(input);
+                if (americaWordCells[id][index - 1]) {
+                    americaWordCells[id][index - 1].focus();
+                }
+            }
+
+            if (event.key === "ArrowRight") {
+                const index = americaWordCells[id].indexOf(input);
+                if (americaWordCells[id][index + 1]) {
+                    americaWordCells[id][index + 1].focus();
+                }
+            }
+        });
+
+        americaWordCells[id].push(input);
+        cells.appendChild(input);
     }
 
-    document.getElementById("americaCrossResult").textContent =
-        "შენი შედეგია: " + score + " / " + total + " სწორი პასუხი.";
+    row.appendChild(label);
+    row.appendChild(cells);
+    americaCrossword.appendChild(row);
+});
+
+function getAmericaWord(id) {
+    return americaWordCells[id].map(input => input.value).join("");
 }
 
-// ახალი დავალება 8 — სიმბოლოები
+function checkAmericaCrossword() {
+    let score = 0;
+
+    Object.keys(americaAnswers).forEach(id => {
+        const answer = normalize(getAmericaWord(id));
+        const correct = americaAnswers[id].some(item => normalize(item) === answer);
+        const row = document.querySelector(`[data-word="${id}"]`);
+
+        row.classList.remove("correct", "incorrect");
+
+        if (correct) {
+            score++;
+            row.classList.add("correct");
+        } else {
+            row.classList.add("incorrect");
+        }
+    });
+
+    document.getElementById("americaCrossResult").textContent =
+        "შენი შედეგია: " + score + " / 16 სწორი პასუხი.";
+}
+
+function clearAmericaCrossword() {
+    Object.values(americaWordCells).forEach(inputs => {
+        inputs.forEach(input => input.value = "");
+    });
+
+    document.querySelectorAll(".america-word-row").forEach(row => {
+        row.classList.remove("correct", "incorrect");
+    });
+
+    document.getElementById("americaCrossResult").textContent = "";
+}
+
+// 8. ქვეყანა სიმბოლოებით
 
 function checkSymbols() {
     const answers = {
@@ -1401,94 +1544,179 @@ function checkSymbols() {
 
     let score = 0;
 
-    for (const id in answers) {
-        if (matches(document.getElementById(id).value, answers[id])) score++;
-    }
+    Object.keys(answers).forEach(id => {
+        const value = normalize(document.getElementById(id).value);
+
+        if (answers[id].some(answer => normalize(answer) === value)) {
+            score++;
+        }
+    });
 
     document.getElementById("symbolResult").textContent =
         "შენი შედეგია: " + score + " / 4 სწორი პასუხი.";
 }
 
-// ახალი დავალება 10 — არეული ასოები
+// 9. კომიქსი
+
+function checkComic() {
+    const answers = {
+        comic1: [
+            "წინ ახალი მიწებისა და სიმდიდრის აღმოჩენა გველოდება"
+        ],
+        comic2: [
+            "ჩვენ ეს მიწები ესპანეთის სახელით უნდა დავიპყროთ"
+        ],
+        comic3: [
+            "ვინ ხართ და რა გსურთ ჩვენგან"
+        ],
+        comic4: [
+            "და თქვენს სიმდიდრეს ოქროთი გაჩვენებთ"
+        ],
+        comic5: [
+            "ეს ჩვენი ხალხის განძია"
+        ],
+        comic6: [
+            "ადგილობრივი მოსახლეობა წინააღმდეგობას გვიწევს"
+        ],
+        comic7: [
+            "ჩვენი მიზანია ამ მიწებზე ქრისტიანობის გავრცელება"
+        ],
+        comic8: [
+            "ესპანელთა დაპყრობებმა და კოლონიზაციამ ამერიკის მკვიდრი მოსახლეობის ცხოვრება შეცვალა რომელმაც კონტინენტის ისტორიაზე დიდი გავლენა მოახდინა"
+        ]
+    };
+
+    let score = 0;
+
+    Object.keys(answers).forEach(id => {
+        const value = normalize(document.getElementById(id).value);
+
+        if (answers[id].some(answer => normalize(answer) === value)) {
+            score++;
+        }
+    });
+
+    document.getElementById("comicResult").textContent =
+        "შენი შედეგია: " + score + " / 8 სწორი პასუხი. შეგიძლია წინადადებების პუნქტუაციაც დაამატო.";
+}
+
+// 10. არეული ასოები
 
 function checkScramble() {
     const answers = {
         scramble1: ["კონკისტადორები"],
         scramble2: ["კოლონია"],
-        scramble3: ["მისიონერი", "მისიონერი"],
+        scramble3: ["მისიონერი"],
         scramble4: ["მაია"],
-        scramble5: ["მესტისო"]
+        scramble5: ["მესტისო", "მესტიზო"]
     };
 
     let score = 0;
 
-    for (const id in answers) {
-        if (matches(document.getElementById(id).value, answers[id])) score++;
-    }
+    Object.keys(answers).forEach(id => {
+        const value = normalize(document.getElementById(id).value);
+
+        if (answers[id].some(answer => normalize(answer) === value)) {
+            score++;
+        }
+    });
 
     document.getElementById("scrambleResult").textContent =
         "შენი შედეგია: " + score + " / 5 სწორი პასუხი.";
 }
 
-// ახალი დავალება 11 — მითია თუ რეალობა
+// 11. მითია თუ რეალობა
 
 const mythStatements = [
-    "გრენლანდია გეოგრაფიულად ჩრდილოეთ ამერიკის ნაწილია, თუმცა პოლიტიკურად დანიის სამეფოს ეკუთვნის.",
-    "ნიაგარის ჩანჩქერი მთლიანად კანადის ტერიტორიაზე მდებარეობს.",
-    "დიდი ტბები ჩრდილოეთ ამერიკაში მდებარეობს და მათ შორისაა ზემო ტბა.",
-    "მექსიკა ცენტრალური ამერიკის ნაწილია და არა ჩრდილოეთ ამერიკის.",
-    "გრანდ-კანიონი მდინარე კოლორადოს მიერ არის წარმოქმნილი.",
-    "ამაზონის აუზის უდიდესი ნაწილი ბრაზილიის ტერიტორიაზე მდებარეობს.",
-    "ანდების მთები სამხრეთ ამერიკის აღმოსავლეთ სანაპიროზეა გადაჭიმული.",
-    "ატაკამას უდაბნო ჩილეს ტერიტორიაზე მდებარეობს და ერთ-ერთ ყველაზე მშრალ უდაბნოთაგანია.",
-    "ტიტიკაკას ტბა პერუსა და ბოლივიის საზღვარზე მდებარეობს.",
-    "სამხრეთ ამერიკაში მდებარე აკონკაგუა ჩრდილოეთ ამერიკის უმაღლესი მწვერვალია."
-];
-
-const mythAnswers = [
-    "real", "myth", "real", "myth", "real",
-    "real", "myth", "real", "real", "myth"
+    {
+        text: "გრენლანდია გეოგრაფიულად ჩრდილოეთ ამერიკის ნაწილია, თუმცა პოლიტიკურად დანიის სამეფოს ეკუთვნის.",
+        answer: "real"
+    },
+    {
+        text: "ნიაგარის ჩანჩქერი მთლიანად კანადის ტერიტორიაზე მდებარეობს.",
+        answer: "myth"
+    },
+    {
+        text: "დიდი ტბები ჩრდილოეთ ამერიკაში მდებარეობს და მათ შორისაა ზემო ტბა.",
+        answer: "real"
+    },
+    {
+        text: "მექსიკა ცენტრალური ამერიკის ნაწილია და არა ჩრდილოეთ ამერიკის.",
+        answer: "myth"
+    },
+    {
+        text: "გრანდ-კანიონი მდინარე კოლორადოს მიერ არის წარმოქმნილი.",
+        answer: "real"
+    },
+    {
+        text: "ამაზონის აუზის უდიდესი ნაწილი ბრაზილიის ტერიტორიაზე მდებარეობს.",
+        answer: "real"
+    },
+    {
+        text: "ანდების მთები სამხრეთ ამერიკის აღმოსავლეთ სანაპიროზეა გადაჭიმული.",
+        answer: "myth"
+    },
+    {
+        text: "ატაკამას უდაბნო ჩილეს ტერიტორიაზე მდებარეობს და ერთ-ერთ ყველაზე მშრალ უდაბნოთაგანია.",
+        answer: "real"
+    },
+    {
+        text: "ტიტიკაკას ტბა პერუსა და ბოლივიის საზღვარზე მდებარეობს.",
+        answer: "real"
+    },
+    {
+        text: "სამხრეთ ამერიკაში მდებარე აკონკაგუა ჩრდილოეთ ამერიკის უმაღლესი მწვერვალია.",
+        answer: "myth"
+    }
 ];
 
 const mythContainer = document.getElementById("mythQuestions");
 
-mythStatements.forEach((statement, index) => {
-    const number = index + 1;
+mythStatements.forEach((item, index) => {
+    const box = document.createElement("div");
+    box.className = "quiz-question";
 
-    mythContainer.innerHTML += `
-        <div class="quiz-question">
-            <b>${number}. ${statement}</b>
-            <label>
-                <input type="radio" name="myth${number}" value="real">
-                რეალობა
-            </label>
-            <label>
-                <input type="radio" name="myth${number}" value="myth">
-                მითი
-            </label>
-        </div>
+    const question = document.createElement("p");
+    question.innerHTML = "<b>" + (index + 1) + ".</b> " + item.text;
+    box.appendChild(question);
+
+    const options = document.createElement("div");
+    options.className = "answer-options";
+
+    options.innerHTML = `
+        <label>
+            <input type="radio" name="myth${index + 1}" value="real">
+            რეალობა
+        </label>
+        <label>
+            <input type="radio" name="myth${index + 1}" value="myth">
+            მითი
+        </label>
     `;
+
+    box.appendChild(options);
+    mythContainer.appendChild(box);
 });
 
 function checkMyths() {
     let score = 0;
     let unanswered = 0;
 
-    mythAnswers.forEach((answer, index) => {
+    mythStatements.forEach((item, index) => {
         const selected = document.querySelector(
             `input[name="myth${index + 1}"]:checked`
         );
 
         if (!selected) {
             unanswered++;
-        } else if (selected.value === answer) {
+        } else if (selected.value === item.answer) {
             score++;
         }
     });
 
     if (unanswered > 0) {
         document.getElementById("mythResult").textContent =
-            "ჯერ უპასუხე ყველა კითხვას. დარჩენილია: " + unanswered + ".";
+            "ჯერ ყველა კითხვას არ უპასუხე. დარჩენილია: " + unanswered + ". შენი ამჟამინდელი შედეგია " + score + " / 10.";
         return;
     }
 
@@ -1496,7 +1724,7 @@ function checkMyths() {
         "შენი შედეგია: " + score + " / 10 სწორი პასუხი.";
 }
 
-// ახალი დავალება 12 — გამოიცანი ქვეყანა
+// 12. გამოიცანი ქვეყანა
 
 function checkCountryGuess() {
     const answers = {
@@ -1508,15 +1736,19 @@ function checkCountryGuess() {
 
     let score = 0;
 
-    for (const id in answers) {
-        if (matches(document.getElementById(id).value, answers[id])) score++;
-    }
+    Object.keys(answers).forEach(id => {
+        const value = normalize(document.getElementById(id).value);
+
+        if (answers[id].some(answer => normalize(answer) === value)) {
+            score++;
+        }
+    });
 
     document.getElementById("countryGuessResult").textContent =
         "შენი შედეგია: " + score + " / 4 სწორი პასუხი.";
 }
 
-// ახალი დავალება 13 — ვინ ვარ მე
+// 13. ვინ ვარ მე?
 
 function checkWho() {
     const answers = {
@@ -1529,31 +1761,19 @@ function checkWho() {
 
     let score = 0;
 
-    for (const id in answers) {
-        if (matches(document.getElementById(id).value, answers[id])) score++;
-    }
+    Object.keys(answers).forEach(id => {
+        const value = normalize(document.getElementById(id).value);
+
+        if (answers[id].some(answer => normalize(answer) === value)) {
+            score++;
+        }
+    });
 
     document.getElementById("whoResult").textContent =
         "შენი შედეგია: " + score + " / 5 სწორი პასუხი.";
-}
-
-// პასუხების ჩვენება / დამალვა
-
-function toggleAnswers() {
-    const answers = document.getElementById("answerKey");
-
-    if (answers.style.display === "block") {
-        answers.style.display = "none";
-    } else {
-        answers.style.display = "block";
-    }
 }
 
 </script>
 
 </body>
 </html>
-
-
-
-

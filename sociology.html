@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ka">
 <head>
@@ -8,7 +7,9 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* მხოლოდ სოციოლოგიური გვერდის დამატებითი სტილები */
+* {
+    box-sizing: border-box;
+}
 
 .sociology {
     width: 92%;
@@ -16,38 +17,65 @@
     margin: 35px auto;
 }
 
-/* შესავლის ახალი დიზაინი */
+.hidden {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* საერთო სათაურები */
+
+.section-heading {
+    text-align: center;
+    color: #06152E;
+    font-family: 'Noto Serif Georgian', serif;
+    margin: 35px 0 12px;
+    font-size: 25px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #718096;
+    line-height: 1.8;
+    margin: 0 auto 28px;
+    max-width: 750px;
+}
+
+/* მთავარი შესავალი */
 
 .sociology-intro {
     background: linear-gradient(135deg, #06152E, #174d91);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 48px 30px;
     text-align: center;
     color: white;
-    margin: 35px 0 40px;
+    margin: 30px 0 40px;
     box-shadow: 0 8px 24px rgba(6,21,46,0.15);
     position: relative;
     overflow: hidden;
 }
 
-.sociology-intro::before {
+.sociology-intro::before,
+.sociology-intro::after {
     content: "";
     position: absolute;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+}
+
+.sociology-intro::before {
     width: 220px;
     height: 220px;
-    border: 1px solid rgba(255,255,255,0.10);
-    border-radius: 50%;
     top: -100px;
     right: -55px;
 }
 
 .sociology-intro::after {
-    content: "";
-    position: absolute;
     width: 170px;
     height: 170px;
-    border: 1px solid rgba(255,255,255,0.10);
-    border-radius: 50%;
     bottom: -90px;
     left: -40px;
 }
@@ -65,7 +93,7 @@
 .sociology-intro h2 {
     color: white;
     font-family: 'Noto Serif Georgian', serif;
-    font-size: 31px;
+    font-size: 30px;
     line-height: 1.6;
     margin: 0 auto 20px;
     max-width: 850px;
@@ -76,7 +104,6 @@
 .intro-topics {
     display: flex;
     justify-content: center;
-    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
     margin: 20px 0 25px;
@@ -107,7 +134,7 @@
     max-width: 780px;
     margin: 0 auto;
     color: #e2ebf8;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 2;
     position: relative;
     z-index: 1;
@@ -126,8 +153,9 @@
     z-index: 1;
 }
 
-/* კითხვარის არჩევა */
+/* თემების არჩევა */
 
+.topic-grid,
 .survey-choices {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -135,61 +163,295 @@
     margin: 30px 0;
 }
 
+.topic-card,
 .survey-choice {
     background: white;
     padding: 30px 25px;
-    border-radius: 14px;
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
     border-top: 4px solid #174d91;
     transition: 0.3s;
 }
 
+.topic-card:hover,
 .survey-choice:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+    box-shadow: 0 9px 25px rgba(0,0,0,0.11);
 }
 
+.topic-icon,
 .choice-icon {
-    font-size: 42px;
+    font-size: 43px;
     margin-bottom: 12px;
 }
 
+.topic-card h3,
 .survey-choice h3 {
     color: #174d91;
-    margin-bottom: 12px;
+    margin: 10px 0 12px;
     font-size: 21px;
 }
 
+.topic-card p,
 .survey-choice p {
     color: #52647c;
-    line-height: 1.7;
+    line-height: 1.8;
     margin-bottom: 18px;
 }
 
-.survey-choice button,
-.survey button {
+.primary-button {
     background: #174d91;
     color: white;
     border: none;
     border-radius: 7px;
-    padding: 11px 18px;
-    cursor: pointer;
-    margin: 10px 5px 0 0;
+    padding: 12px 20px;
     font-size: 14px;
-    font-family: inherit;
+    transition: 0.2s;
 }
 
-.survey-choice button:hover,
-.survey button:hover {
+.primary-button:hover {
     background: #a52a38;
 }
 
-.hidden {
-    display: none !important;
+.back-button {
+    background: #e8eef7;
+    color: #174d91;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 17px;
+    font-size: 14px;
 }
 
-/* კითხვარის ფორმა */
+.back-button:hover {
+    background: #d5e2f3;
+}
+
+/* ინფორმაციული ბლოკები */
+
+.info-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin: 25px 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.info-card h3 {
+    color: #174d91;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.info-card p,
+.info-card li {
+    color: #52647c;
+    line-height: 1.9;
+}
+
+.info-card ul {
+    padding-left: 22px;
+}
+
+/* ამერიკის სტატისტიკის დიზაინი */
+
+.statistics-header {
+    background: linear-gradient(135deg, #06152E, #174d91);
+    color: white;
+    border-radius: 17px;
+    padding: 30px;
+    margin: 30px 0 22px;
+    text-align: center;
+}
+
+.statistics-header h2 {
+    color: white;
+    font-family: 'Noto Serif Georgian', serif;
+    margin: 0 0 10px;
+}
+
+.statistics-header p {
+    color: #dce8f7;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 22px 0 35px;
+}
+
+.overview-card {
+    background: white;
+    padding: 23px 15px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    border-bottom: 3px solid #174d91;
+}
+
+.overview-card .number {
+    color: #174d91;
+    font-size: 31px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.overview-card span:last-child {
+    color: #68778b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stats-section-title {
+    color: #06152E;
+    font-family: 'Noto Serif Georgian', serif;
+    font-size: 22px;
+    margin: 35px 0 18px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin: 18px 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.chart-card h3 {
+    color: #174d91;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 0 0 8px;
+}
+
+.chart-description {
+    color: #8995a5;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.chart-row {
+    margin: 18px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    color: #46566d;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.chart-label strong {
+    color: #174d91;
+    white-space: nowrap;
+}
+
+.chart-track {
+    width: 100%;
+    height: 11px;
+    background: #edf1f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    width: var(--value);
+    background: linear-gradient(90deg, #174d91, #5e91ca);
+    border-radius: 20px;
+    animation: grow 1s ease;
+}
+
+.chart-fill.red {
+    background: linear-gradient(90deg, #a52a38, #d58b91);
+}
+
+.chart-fill.gold {
+    background: linear-gradient(90deg, #b18442, #dfc28d);
+}
+
+.chart-fill.green {
+    background: linear-gradient(90deg, #477e6b, #91b8a7);
+}
+
+@keyframes grow {
+    from { width: 0; }
+}
+
+.highlight-card {
+    background: linear-gradient(135deg, #f0f5fb, #e5edf8);
+    border-left: 4px solid #174d91;
+    padding: 23px 25px;
+    border-radius: 10px;
+    margin: 22px 0;
+}
+
+.highlight-card h3 {
+    color: #174d91;
+    margin: 0 0 10px;
+}
+
+.highlight-card p {
+    color: #52647c;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+    margin: 22px 0;
+}
+
+.fact-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border-left: 3px solid #174d91;
+}
+
+.fact-card h3 {
+    color: #174d91;
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.fact-card p {
+    color: #52647c;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.conclusion {
+    background: linear-gradient(135deg, #06152E, #174d91);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.conclusion h2 {
+    color: white;
+    margin-top: 0;
+}
+
+.conclusion p {
+    color: #e2ebf8;
+    line-height: 2;
+}
+
+/* კითხვარები */
 
 .survey {
     background: white;
@@ -228,7 +490,7 @@
 .progress-bar {
     height: 100%;
     width: 0;
-    background: #174d91;
+    background: linear-gradient(90deg, #174d91, #6c9ed2);
     transition: 0.3s;
 }
 
@@ -238,7 +500,8 @@
     margin-bottom: 20px;
 }
 
-.question-card {
+.question-card,
+.profile-card {
     background: #f4f7fb;
     padding: 18px;
     border-radius: 9px;
@@ -259,19 +522,13 @@
     margin: 11px 0;
     cursor: pointer;
     line-height: 1.6;
+    color: #52647c;
 }
 
 .question-card input {
     margin-top: 5px;
     accent-color: #174d91;
     flex-shrink: 0;
-}
-
-.profile-card {
-    background: #f4f7fb;
-    padding: 20px;
-    border-radius: 9px;
-    margin: 20px 0;
 }
 
 .profile-card h3 {
@@ -283,6 +540,7 @@
     display: block;
     margin: 14px 0 7px;
     font-weight: bold;
+    color: #46566d;
 }
 
 .profile-card select {
@@ -298,15 +556,6 @@
 .survey-actions {
     text-align: center;
     margin-top: 25px;
-}
-
-.back-button {
-    background: #e5edf7 !important;
-    color: #174d91 !important;
-}
-
-.back-button:hover {
-    background: #d4e2f3 !important;
 }
 
 .thankyou {
@@ -325,27 +574,11 @@
 
 .thankyou h2 {
     color: #174d91;
-    margin-bottom: 15px;
 }
 
 .thankyou p {
     color: #52647c;
     line-height: 1.8;
-    margin-bottom: 20px;
-}
-
-.thankyou button {
-    background: #174d91;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 11px 18px;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.thankyou button:hover {
-    background: #a52a38;
 }
 
 @media(max-width: 650px) {
@@ -365,16 +598,13 @@
         font-size: 14px;
     }
 
-    .intro-topics {
-        gap: 8px;
+    .topic-grid,
+    .survey-choices,
+    .fact-grid {
+        grid-template-columns: 1fr;
     }
 
-    .intro-topics span {
-        font-size: 12px;
-        padding: 8px 11px;
-    }
-
-    .survey-choices {
+    .stats-overview {
         grid-template-columns: 1fr;
     }
 
@@ -385,13 +615,23 @@
     .question-card {
         padding: 14px;
     }
+
+    .chart-card {
+        padding: 18px;
+    }
+
+    .chart-label {
+        font-size: 12px;
+    }
+
+    .statistics-header {
+        padding: 25px 17px;
+    }
 }
 </style>
 </head>
 
 <body>
-
-<!-- HEADER -->
 
 <header class="header">
     <div class="globe-icon">🌍</div>
@@ -399,24 +639,76 @@
     <p>შეიცანი მსოფლიო, აღმოაჩინე მეტი!</p>
 </header>
 
-<!-- NAVIGATION -->
-
 <nav class="navigation">
     <a href="index.html">მთავარი</a>
     <a href="sport.html">სპორტი</a>
     <a href="education.html">შემეცნებითი</a>
-   <a href="sociology.html">სოციოლოგია</a>
+    <a href="sociology.html">სოციოლოგია</a>
     <a href="entertainment.html">გართობა</a>
 </nav>
 
 <main class="sociology">
 
-    <!-- შესავალი -->
+<!-- თემების მთავარი არჩევა -->
 
-    <section class="sociology-intro">
+<section id="topicSelection">
 
+    <div class="sociology-intro">
         <div class="intro-label">GEOFOCUS • SOCIOLOGY</div>
+        <h2>საზოგადოება, ადამიანები და მათი ურთიერთობები</h2>
+        <div class="intro-divider"></div>
+        <p class="intro-description">
+            გაეცანი სოციალურ საკითხებს, შეისწავლე საზოგადოებრივი
+            პროცესები და აღმოაჩინე, როგორ უკავშირდება გეოგრაფია
+            ადამიანების ცხოვრებასა და კულტურას.
+        </p>
+    </div>
 
+    <h2 class="section-heading">აირჩიე თემა</h2>
+    <p class="section-subtitle">
+        გაეცანი ჩვენს კვლევებსა და საინტერესო საკითხებს.
+    </p>
+
+    <div class="topic-grid">
+
+        <div class="topic-card">
+            <div class="topic-icon">🏙️</div>
+            <h3>ურბანიზაცია</h3>
+            <p>
+                თაობათა კონფლიქტი ურბანულ გარემოში.
+                შეისწავლე ქალაქის გავლენა ახალგაზრდებსა
+                და უფროს თაობას შორის ურთიერთობაზე.
+            </p>
+            <button class="primary-button" onclick="openTopic('urban')">
+                თემის ნახვა →
+            </button>
+        </div>
+
+        <div class="topic-card">
+            <div class="topic-icon">🌎</div>
+            <h3>ჩრდილოეთ და სამხრეთ ამერიკა</h3>
+            <p>
+                მრავალი ენა, ერთი ისტორია.
+                გაეცანი ამერიკის კონტინენტების ენობრივ
+                მრავალფეროვნებასა და მოსწავლეთა კვლევის შედეგებს.
+            </p>
+            <button class="primary-button" onclick="openTopic('america')">
+                თემის ნახვა →
+            </button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ურბანიზაციის თემა -->
+
+<section id="urbanTopic" class="hidden">
+
+    <button class="back-button" onclick="backToTopics()">← თემების არჩევა</button>
+
+    <div class="sociology-intro">
+        <div class="intro-label">GEOFOCUS • URBANIZATION</div>
         <h2>თაობათა კონფლიქტი ურბანულ გარემოში</h2>
 
         <div class="intro-topics">
@@ -435,10 +727,12 @@
         <div class="intro-call">
             გაიაზრე საკითხი და დააფიქსირე შენი პოზიცია!
         </div>
+    </div>
 
-    </section>
-
-    <!-- კითხვარის არჩევა -->
+    <h2 class="section-heading">აირჩიე კითხვარი</h2>
+    <p class="section-subtitle">
+        შენი პასუხები დაგვეხმარება თაობათა ურთიერთობების უკეთ გააზრებაში.
+    </p>
 
     <section id="selection">
 
@@ -451,7 +745,7 @@
                     გაგვიზიარე შენი შეხედულებები თაობათა ურთიერთობაზე,
                     ქალაქურ გარემოსა და ახალგაზრდულ კულტურაზე.
                 </p>
-                <button onclick="startSurvey('student')">
+                <button class="primary-button" onclick="startSurvey('student')">
                     კითხვარის შევსება →
                 </button>
             </div>
@@ -463,15 +757,13 @@
                     გაგვიზიარე შენი გამოცდილება მოსწავლეებთან
                     ურთიერთობისა და თანამედროვე ცვლილებების შესახებ.
                 </p>
-                <button onclick="startSurvey('teacher')">
+                <button class="primary-button" onclick="startSurvey('teacher')">
                     კითხვარის შევსება →
                 </button>
             </div>
 
         </div>
     </section>
-
-    <!-- კითხვარი -->
 
     <section id="survey" class="survey hidden">
 
@@ -490,14 +782,12 @@
         <div id="questions"></div>
 
         <div class="survey-actions">
-            <button onclick="submitSurvey()">
+            <button class="primary-button" onclick="submitSurvey()">
                 კითხვარის დასრულება
             </button>
         </div>
 
     </section>
-
-    <!-- დასრულება -->
 
     <section id="thankyou" class="hidden">
         <div class="thankyou">
@@ -507,13 +797,625 @@
                 თქვენი აზრი მნიშვნელოვანია ჩვენი კვლევისთვის.
                 მადლობა, რომ დრო დაუთმეთ კითხვარის შევსებას!
             </p>
-            <button onclick="goHome()">
+            <button class="primary-button" onclick="goHome()">
                 მთავარ გვერდზე დაბრუნება
             </button>
         </div>
     </section>
 
+</section>
+
+
+<!-- ჩრდილოეთ და სამხრეთ ამერიკის თემა -->
+
+<section id="americaTopic" class="hidden">
+
+    <button class="back-button" onclick="backToTopics()">← თემების არჩევა</button>
+
+    <div class="sociology-intro">
+        <div class="intro-label">GEOFOCUS • SOCIOLOGY • GEOGRAPHY</div>
+
+        <h2>ჩრდილოეთ და სამხრეთ ამერიკა — მრავალი ენა, ერთი ისტორია</h2>
+
+        <div class="intro-topics">
+            <span>🌎 ამერიკის კონტინენტები</span>
+            <span>🗣️ ენები</span>
+            <span>📜 ისტორია</span>
+            <span>👥 კულტურა</span>
+        </div>
+
+        <div class="intro-divider"></div>
+
+        <p class="intro-description">
+            ენა მხოლოდ სიტყვების ერთობლიობა არ არის —
+            მასში ხალხის ისტორია, ბუნება და მსოფლმხედველობა აისახება.
+            გავიგოთ, როგორ შეცვალა ამერიკის დაპყრობამ კონტინენტის
+            ენობრივი რუკა და რა იციან ამის შესახებ მერვეკლასელებმა.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>კვლევის შესახებ</h3>
+        <p>
+            კვლევაში მონაწილეობა მიიღო 82 მოსწავლემ.
+            მათ 11 კითხვა დავუსვით, რათა დაგვედგინა მათი ცოდნის დონე
+            და დამოკიდებულებები ამერიკის დაპყრობის, მკვიდრი ენებისა
+            და ენობრივი მრავალფეროვნების შესახებ.
+        </p>
+    </div>
+
+    <!-- სტატისტიკის მთავარი ნაწილი -->
+
+    <div class="statistics-header">
+        <h2>📊 კვლევის სტატისტიკა</h2>
+        <p>
+            რას გვიჩვენებს მერვეკლასელთა პასუხები?
+            გაეცანი კვლევის ძირითად შედეგებს.
+        </p>
+    </div>
+
+    <div class="stats-overview">
+
+        <div class="overview-card">
+            <span class="number">82</span>
+            <span>კვლევაში მონაწილე მოსწავლე</span>
+        </div>
+
+        <div class="overview-card">
+            <span class="number">11</span>
+            <span>დასმული კითხვა</span>
+        </div>
+
+        <div class="overview-card">
+            <span class="number">4</span>
+            <span>კვლევის ძირითადი ნაწილი</span>
+        </div>
+
+    </div>
+
+    <h2 class="stats-section-title">01. რა ვიცით?</h2>
+
+    <div class="chart-card">
+        <h3>რომელ ენაზე ან დიალექტზე საუბრობენ ოჯახში ქართულის გარდა?</h3>
+        <p class="chart-description">
+            მოსწავლეთა პასუხების განაწილება.
+        </p>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>სხვა</span>
+                <strong>55,1%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill" style="--value:55.1%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>პასუხის გაცემა არ სურს</span>
+                <strong>31,5%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:31.5%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>მეგრული, სვანური ან ლაზური</span>
+                <strong>11,2%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:11.2%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>სხვა რეგიონული / დაუზუსტებელი</span>
+                <strong>2,2%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:2.2%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>საიდან იღებენ ინფორმაციას ამერიკის დაპყრობისა და კონკისტადორების შესახებ?</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>სკოლა</span>
+                <strong>50%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill" style="--value:50%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ინტერნეტი</span>
+                <strong>35%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:35%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ფილმები და თამაშები</span>
+                <strong>7%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:7%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>წიგნები</span>
+                <strong>8%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:8%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>სკოლაში გისწავლია თუ არა, როგორ იმოქმედა დაპყრობამ ამერიკის ენებზე?</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>დიახ, დეტალურად</span>
+                <strong>10%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:10%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ზედაპირულად</span>
+                <strong>32%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill" style="--value:32%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არა</span>
+                <strong>9%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:9%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ მახსოვს</span>
+                <strong>49%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:49%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight-card">
+        <h3>ცოდნა ხშირად ზედაპირულია</h3>
+        <p>
+            სკოლა და ინტერნეტი ინფორმაციის ძირითადი წყაროებია,
+            თუმცა თემას დეტალურად მხოლოდ მცირე ნაწილი იცნობს.
+            ყოველი მესამე პასუხი ინტერნეტს ასახელებს, ამიტომ
+            ინფორმაციის წყაროს გადამოწმება მნიშვნელოვანია.
+        </p>
+    </div>
+
+
+    <h2 class="stats-section-title">02. როგორ შეიცვალა ენობრივი რუკა?</h2>
+
+    <div class="info-card">
+        <p>
+            დაპყრობის შემდეგ ესპანური და პორტუგალიური თანდათან გაბატონდა,
+            ბევრი მკვიდრი ენა კი გაქრა. თუმცა ყველა ერთნაირად არ დაზარალებულა:
+            გეოგრაფიულმა მდებარეობამ ზოგ ენას თავშესაფარი მისცა.
+        </p>
+    </div>
+
+    <div class="chart-card">
+        <h3>რომელ ტერიტორიაზე უფრო მეტად შემორჩა მკვიდრი ენები?</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>იზოლირებული მთები და ტყეები</span>
+                <strong>44,8%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:44.8%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>სანაპირო ქალაქები და პორტები</span>
+                <strong>16,4%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill" style="--value:16.4%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ ვიცი</span>
+                <strong>25,4%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:25.4%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>დიდი ინდუსტრიული ცენტრები</span>
+                <strong>13,4%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:13.4%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight-card">
+        <h3>ერთი ენა? არა, რამდენიმე!</h3>
+        <p>
+            ამერიკაში ერთი საერთო ენა არ ჩამოყალიბებულა.
+            გავრცელდა ესპანური, პორტუგალიური, ინგლისური და ფრანგული,
+            მათ გვერდით კი მკვიდრი ენებიც დღემდე ცოცხლობს.
+        </p>
+    </div>
+
+
+    <h2 class="stats-section-title">03. სიტყვები, რომლებმაც ოკეანე გადმოცურა</h2>
+
+    <div class="chart-card">
+        <h3>რატომ უწოდებენ ამერიკის დიდ ნაწილს „ლათინურ ამერიკას“?</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>იქ გავრცელებული ენების გამო</span>
+                <strong>54,6%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill" style="--value:54.6%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ტერიტორიები რომს ეკუთვნოდა</span>
+                <strong>18,7%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:18.7%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ ვიცი</span>
+                <strong>18,7%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:18.7%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>სხვა პასუხი</span>
+                <strong>8%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:8%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>რომელი სიტყვები დამკვიდრდა მსოფლიო ენებში მკვიდრი ხალხების ენებიდან?</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>შოკოლადი, პომიდორი, კაკაო</span>
+                <strong>47%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:47%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ყავა, ჩაი, ბრინჯი</span>
+                <strong>16%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill" style="--value:16%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ზეთისხილი</span>
+                <strong>11%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:11%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ ვიცი</span>
+                <strong>26%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:26%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fact-grid">
+
+        <div class="fact-card">
+            <h3>📖 იცოდი?</h3>
+            <p>
+                ესპანური, პორტუგალიური და ფრანგული ლათინურიდან
+                მომდინარეობს. ტერმინი „ლათინური ამერიკა“
+                XIX საუკუნეში გავრცელდა.
+            </p>
+        </div>
+
+        <div class="fact-card">
+            <h3>🌎 სიტყვების მოგზაურობა</h3>
+            <p>
+                კეჩუადან გავრცელდა სიტყვები: პუმა, ლამა და კონდორი;
+                ტაინოდან — ჰამაკი, ურაგანი და კანოე;
+                სხვა მკვიდრი ენებიდან — შოკოლადი, პომიდორი და კაკაო.
+            </p>
+        </div>
+
+    </div>
+
+
+    <h2 class="stats-section-title">04. გაქრება თუ არა მკვიდრი ხალხების ენები?</h2>
+
+    <p class="section-subtitle">
+        მოსწავლეებმა შეაფასეს ოთხი მოსაზრება ენის შენარჩუნებისა
+        და გლობალიზაციის შესახებ.
+    </p>
+
+    <div class="chart-card">
+        <h3>გეოგრაფიული გარემო ენის გადარჩენაზე ზემოქმედებს</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ეთანხმება</span>
+                <strong>49,1%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:49.1%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ნეიტრალური</span>
+                <strong>46,8%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:46.8%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ ეთანხმება</span>
+                <strong>4,1%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:4.1%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>ენის დაკარგვა ხალხის ისტორიისა და გარემოს ცოდნის დაკარგვაა</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ეთანხმება</span>
+                <strong>36,6%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:36.6%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ნეიტრალური</span>
+                <strong>40,3%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:40.3%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ ეთანხმება</span>
+                <strong>23,1%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:23.1%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>მცირერიცხოვანი ენების დაცვა სახელმწიფოს ვალდებულებაა</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ეთანხმება</span>
+                <strong>31,3%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:31.3%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ნეიტრალური</span>
+                <strong>33,9%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:33.9%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ ეთანხმება</span>
+                <strong>34,8%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:34.8%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>გლობალიზაციის პირობებში მცირე ენები გარდაუვლად გაქრება</h3>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ეთანხმება</span>
+                <strong>22,7%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill green" style="--value:22.7%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>ნეიტრალური</span>
+                <strong>42,4%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill gold" style="--value:42.4%"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>არ ეთანხმება</span>
+                <strong>34,8%</strong>
+            </div>
+            <div class="chart-track">
+                <div class="chart-fill red" style="--value:34.8%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight-card">
+        <h3>რას გვეუბნება შედეგები?</h3>
+        <p>
+            მოსწავლეთა 36,6% თვლის, რომ ენის დაკარგვა ისტორიისა
+            და გარემოს ცოდნის დაკარგვაცაა. გეოგრაფიული გარემოს
+            მნიშვნელობას 49,1% უსვამს ხაზს და მხოლოდ 4,1% უარყოფს.
+            მცირე ენების დაცვას სახელმწიფოს ვალდებულებად 31,3%
+            მიიჩნევს. გლობალიზაციის საკითხზე კი მოსწავლეთა აზრები
+            განსხვავებულია: 22,7% ეთანხმება, 34,8% არ ეთანხმება,
+            ხოლო 42,4% ნეიტრალურია.
+        </p>
+    </div>
+
+
+    <h2 class="stats-section-title">ენები, რომლებიც დღესაც ჟღერს</h2>
+
+    <div class="fact-grid">
+
+        <div class="fact-card">
+            <h3>კეჩუა</h3>
+            <p>
+                ამ ენას დღესაც მილიონობით ადამიანი ფლობს.
+            </p>
+        </div>
+
+        <div class="fact-card">
+            <h3>გუარანი</h3>
+            <p>
+                პარაგვაიში გუარანი სახელმწიფო ენაა.
+            </p>
+        </div>
+
+        <div class="fact-card">
+            <h3>ნაჰუატლი</h3>
+            <p>
+                მექსიკაში მასზე დაახლოებით 1,5 მილიონი ადამიანი საუბრობს.
+            </p>
+        </div>
+
+        <div class="fact-card">
+            <h3>კონკისტადორები</h3>
+            <p>
+                ესპანელი და პორტუგალიელი დამპყრობლები.
+                XVI საუკუნეში ესპანელმა კონკისტადორებმა
+                აცტეკებისა და ინკების იმპერიები დაამხეს.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="conclusion">
+        <h2>დასკვნა</h2>
+        <p>
+            ენა ხალხის ისტორიის ცოცხალი მეხსიერებაა: მასში ინახება
+            ტრადიციები, რწმენა, ბუნების ცოდნა და სამყაროს აღქმა.
+            ევროპელების მოსვლამდე ამერიკაში ასობით ენა არსებობდა,
+            მაგრამ დაპყრობებმა, დაავადებებმა, იძულებითმა შრომამ
+            და გადასახლებამ მკვიდრი მოსახლეობა მკვეთრად შეამცირა.
+            თანდათან გაბატონდა ესპანური, პორტუგალიური, ინგლისური
+            და ფრანგული, ბევრი მკვიდრი ენა კი გაქრა, რადგან ახალ
+            თაობებს აღარ გადაეცემოდა. თითოეულ მათგანთან ერთად
+            დაიკარგა ხალხის გამოცდილებისა და კულტურული მემკვიდრეობის
+            ნაწილიც. თუმცა კეჩუა, გუარანი, ნაჰუატლი და სხვა ენები
+            დღესაც ცოცხლობს, მათი კვალი კი მსოფლიო ლექსიკაშიც ჩანს.
+            ეს ისტორია გვახსენებს, რომ ენის შენარჩუნებას მისი
+            ყოველდღიური გამოყენება, შვილებისთვის გადაცემა,
+            სკოლაში სწავლება და სახელმწიფოს მხარდაჭერა სჭირდება.
+        </p>
+    </div>
+
+</section>
+
 </main>
+
 
 <footer>
     <h2>გეოფოკუსი 🌍</h2>
@@ -524,7 +1426,35 @@
     <p class="copyright">© 2026 გეოფოკუსი. ყველა უფლება დაცულია.</p>
 </footer>
 
+
 <script>
+
+/* თემებს შორის გადასვლა */
+
+function openTopic(topic) {
+    document.getElementById("topicSelection").classList.add("hidden");
+    document.getElementById("urbanTopic").classList.add("hidden");
+    document.getElementById("americaTopic").classList.add("hidden");
+
+    if (topic === "urban") {
+        document.getElementById("urbanTopic").classList.remove("hidden");
+    } else {
+        document.getElementById("americaTopic").classList.remove("hidden");
+    }
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function backToTopics() {
+    document.getElementById("topicSelection").classList.remove("hidden");
+    document.getElementById("urbanTopic").classList.add("hidden");
+    document.getElementById("americaTopic").classList.add("hidden");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+
+/* ურბანიზაციის კითხვარები */
 
 const studentQuestions = [
 
@@ -677,6 +1607,7 @@ const teacherQuestions = [
 ]]
 
 ];
+
 
 let currentType = "";
 let currentQuestions = [];
@@ -852,5 +1783,3 @@ function goHome() {
 
 </body>
 </html>
-
-
